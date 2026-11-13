@@ -18,28 +18,33 @@
       <circle r="13" fill="#3d5a73" opacity="0.18"/>
       <circle r="6" fill="#3d5a73"/>
     </g>
+    <!-- The motion: the same curve is drawn next to the phone and on the laptop screen -->
+    <path id="motion" d="M0 0 C 18 -28, 38 22, 58 -4 S 88 -14, 100 -34"/>
+    <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d9534f"/>
+    </marker>
   </defs>
 
   <rect x="0" y="0" width="600" height="400" rx="16" fill="#f6f8fa"/>
   <g transform="translate(40,0)">
 
-  <!-- Row 1: hold the button and turn the phone: the pointer follows -->
-  <g transform="rotate(-12 85 100)">
-    <use href="#phone" x="40" y="20"/>
-    <rect x="48" y="108" width="74" height="18" rx="8" fill="#d9534f"/>
-    <use href="#finger" x="85" y="117"/>
+  <!-- Row 1: hold the button and move the phone in the air: the pointer draws the same path -->
+  <g transform="translate(85,100) matrix(0.86,-0.2,0.26,0.93,0,0) translate(-45,-80)">
+    <rect x="4" y="6" width="90" height="160" rx="14" fill="#3d5a73" opacity="0.15"/>
+    <use href="#phone" x="0" y="0"/>
+    <rect x="8" y="88" width="74" height="18" rx="8" fill="#d9534f"/>
+    <use href="#finger" x="45" y="97"/>
   </g>
-  <path d="M18 120 A75 75 0 0 1 22 40" stroke="#d9534f" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M22 40 l-9 9 m9 -9 l3 12" stroke="#d9534f" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <text x="85" y="198" text-anchor="middle" font-size="15" fill="#24292f">hold + turn the phone</text>
+  <use href="#motion" x="122" y="52" fill="none" stroke="#d9534f" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#head)"/>
+  <text x="85" y="198" text-anchor="middle" font-size="15" fill="#24292f">hold + move the phone</text>
 
-  <path d="M190 95 H300 M300 95 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
-  <text x="245" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">gyroscope</text>
+  <path d="M190 105 H300 M300 105 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
+  <text x="245" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">gyroscope</text>
 
   <use href="#laptop" x="350" y="45"/>
-  <use href="#pointer" x="372" y="98" opacity="0.3"/>
-  <path d="M388 92 Q420 60 456 70" stroke="#d9534f" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
-  <use href="#pointer" x="458" y="64"/>
+  <use href="#pointer" x="376" y="108" opacity="0.3"/>
+  <use href="#motion" x="378" y="108" fill="none" stroke="#d9534f" stroke-width="3" stroke-dasharray="5 4"/>
+  <use href="#pointer" x="478" y="74"/>
   <text x="425" y="178" text-anchor="middle" font-size="15" fill="#24292f">pointer follows the phone</text>
 
   <!-- Row 2: button released: turning is ignored, the screen is a touchpad -->
@@ -50,7 +55,7 @@
   <text x="85" y="392" text-anchor="middle" font-size="15" fill="#24292f">released: a touchpad</text>
 
   <path d="M190 290 H300 M300 290 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
-  <text x="245" y="277" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">touch only</text>
+  <text x="245" y="313" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">touch only</text>
 
   <use href="#laptop" x="350" y="240"/>
   <path d="M390 290 H440" stroke="#2e7d32" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
