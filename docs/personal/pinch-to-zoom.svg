@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Phone outline, 90 x 160 -->
+    <g id="phone">
+      <rect x="0" y="0" width="90" height="160" rx="14" fill="#ffffff" stroke="#3d5a73" stroke-width="3"/>
+      <rect x="33" y="8" width="24" height="4" rx="2" fill="#3d5a73"/>
+    </g>
+    <!-- Laptop with a magnifier, 150 x 100 -->
+    <g id="laptop">
+      <rect x="0" y="0" width="150" height="92" rx="6" fill="#ffffff" stroke="#3d5a73" stroke-width="3"/>
+      <rect x="-12" y="92" width="174" height="9" rx="4" fill="#3d5a73"/>
+      <circle cx="70" cy="44" r="25" fill="none" stroke="#3d5a73" stroke-width="4"/>
+      <path d="M88 62 L106 80" stroke="#3d5a73" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="finger">
+      <circle r="13" fill="#3d5a73" opacity="0.18"/>
+      <circle r="6" fill="#3d5a73"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="560" height="400" rx="16" fill="#f6f8fa"/>
+
+  <!-- Row 1: spread -> Meta+= -> zoom in -->
+  <use href="#phone" x="40" y="20"/>
+  <use href="#finger" x="70" y="115"/>
+  <use href="#finger" x="100" y="85"/>
+  <path d="M62 124 L48 140 M48 140 l1 -11 m-1 11 l11 -1" stroke="#d9534f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M108 76 L122 60 M122 60 l-1 11 m1 -11 l-11 1" stroke="#d9534f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <text x="85" y="198" text-anchor="middle" font-size="15" fill="#24292f">spread two fingers</text>
+
+  <path d="M170 95 H300 M300 95 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
+  <text x="235" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#24292f">Meta+=</text>
+
+  <use href="#laptop" x="350" y="45"/>
+  <path d="M407 89 H433 M420 76 V102" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/>
+  <text x="425" y="178" text-anchor="middle" font-size="15" fill="#24292f">desktop zooms in</text>
+
+  <!-- Row 2: pinch -> Meta+- -> zoom out -->
+  <use href="#phone" x="40" y="215"/>
+  <use href="#finger" x="58" y="330"/>
+  <use href="#finger" x="112" y="270"/>
+  <path d="M66 320 L78 306 M78 306 l-11 2 m11 -2 l-1 11" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M104 280 L92 294 M92 294 l11 -2 m-11 2 l1 -11" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <text x="85" y="392" text-anchor="middle" font-size="15" fill="#24292f">pinch two fingers</text>
+
+  <path d="M170 290 H300 M300 290 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
+  <text x="235" y="277" text-anchor="middle" font-size="16" font-weight="bold" fill="#24292f">Meta+-</text>
+
+  <use href="#laptop" x="350" y="240"/>
+  <path d="M407 284 H433" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+  <text x="425" y="373" text-anchor="middle" font-size="15" fill="#24292f">desktop zooms out</text>
+
+</svg>
