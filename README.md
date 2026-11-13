@@ -23,6 +23,8 @@ until switched on.
 
 ### Hold a button to use the gyroscope
 
+<img src="docs/personal/gyro-hold.svg" alt="Holding the button and turning the phone moves the pointer; with the button released only touch moves it" width="480">
+
 The stock gyroscope mouse is either always on or off, so the pointer drifts whenever the phone
 moves. With **Enable gyroscope mouse** and **Hold a button to use the gyroscope** both on, Remote
 input shows a wide **Hold to move with gyroscope** button above the mouse buttons:
