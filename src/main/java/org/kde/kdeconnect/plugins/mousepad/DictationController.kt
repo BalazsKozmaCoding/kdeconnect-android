@@ -140,6 +140,8 @@ class DictationController(
                     RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,
                 )
                 putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, SEGMENTED_SESSION_SILENCE_MS)
+                // Let the speaker pause to think without the phrase being closed (a hint; the recognizer may ignore it).
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, PHRASE_PAUSE_MS)
             }
         }
         r.startListening(intent)
@@ -273,5 +275,6 @@ class DictationController(
     companion object {
         private const val MAX_RETRIES = 3
         private const val SEGMENTED_SESSION_SILENCE_MS = 120_000 // must be an Int extra, a Long is ignored
+        private const val PHRASE_PAUSE_MS = 6_000
     }
 }
