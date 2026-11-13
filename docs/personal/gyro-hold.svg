@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif">
   <defs>
-    <!-- Phone outline with the hold button and the mouse buttons, 90 x 160 -->
+    <!-- Upright phone outline with the hold button and the mouse buttons, 90 x 160 -->
     <g id="phone">
       <rect x="0" y="0" width="90" height="160" rx="14" fill="#ffffff" stroke="#3d5a73" stroke-width="3"/>
       <rect x="33" y="8" width="24" height="4" rx="2" fill="#3d5a73"/>
@@ -18,48 +18,69 @@
       <circle r="13" fill="#3d5a73" opacity="0.18"/>
       <circle r="6" fill="#3d5a73"/>
     </g>
-    <!-- The motion: the same curve is drawn next to the phone and on the laptop screen -->
-    <path id="motion" d="M0 0 C 18 -28, 38 22, 58 -4 S 88 -14, 100 -34"/>
+    <!-- The motion, starting at 0,0: up, a loop at the top, then down on the right.
+         The same curve is drawn in the air at the phone's tip and, smaller, on the laptop screen. -->
+    <path id="motion" d="M0 0 C -5 -70, 40 -135, 100 -140 C 135 -143, 150 -118, 132 -104 C 112 -88, 92 -118, 118 -134 C 160 -158, 205 -110, 200 -40"/>
     <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
       <path d="M0 0 L10 5 L0 10 z" fill="#d9534f"/>
     </marker>
+    <!-- A finger swipe on the touchpad, starting at 0,0 -->
+    <path id="swipe" d="M0 0 C 14 -26, 30 18, 46 -2 S 70 -24, 80 -16"/>
+    <marker id="headGreen" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2e7d32"/>
+    </marker>
   </defs>
 
-  <rect x="0" y="0" width="600" height="400" rx="16" fill="#f6f8fa"/>
-  <g transform="translate(40,0)">
+  <rect x="0" y="0" width="600" height="510" rx="16" fill="#f6f8fa"/>
+  <g transform="translate(0,20)">
 
-  <!-- Row 1: hold the button and move the phone in the air: the pointer draws the same path -->
-  <g transform="translate(85,100) matrix(0.86,-0.2,0.26,0.93,0,0) translate(-45,-80)">
-    <rect x="4" y="6" width="90" height="160" rx="14" fill="#3d5a73" opacity="0.15"/>
-    <use href="#phone" x="0" y="0"/>
-    <rect x="8" y="88" width="74" height="18" rx="8" fill="#d9534f"/>
-    <use href="#finger" x="45" y="97"/>
+  <!-- Row 1: hold the button and point the phone like a remote control: the pointer draws the same path -->
+  <!-- The phone leans away from the viewer towards the laptop (a trapezoid, narrower at the far end) -->
+  <g transform="translate(5,10)">
+    <path d="M78 112 L122 112 Q129 112 131 119 L152 236 Q154 248 142 248 L58 248 Q46 248 48 236 L69 119 Q71 112 78 112 Z"
+          fill="#ffffff" stroke="#3d5a73" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M92 118 H108" stroke="#3d5a73" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 198 L140 198 L144 216 L56 216 Z" fill="#d9534f"/>
+    <ellipse cx="100" cy="207" rx="13" ry="10" fill="#3d5a73" opacity="0.18"/>
+    <ellipse cx="100" cy="207" rx="6" ry="5" fill="#3d5a73"/>
+    <path d="M55 224 L97 224 L97 239 L53 239 Z M103 224 L145 224 L147 239 L103 239 Z" fill="#3d5a73"/>
+    <!-- "remote control" rays from the far end -->
+    <path d="M86 98 L80 80 M100 96 V76 M114 98 L120 80" stroke="#57606a" stroke-width="2.5" stroke-linecap="round"/>
   </g>
-  <use href="#motion" x="122" y="52" fill="none" stroke="#d9534f" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#head)"/>
-  <text x="85" y="198" text-anchor="middle" font-size="15" fill="#24292f">hold + move the phone</text>
+  <g transform="translate(52,112) scale(0.6)">
+    <use href="#motion" fill="none" stroke="#d9534f" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#head)"/>
+  </g>
+  <text x="105" y="290" text-anchor="middle" font-size="15" fill="#24292f">hold + point it like a remote</text>
 
-  <path d="M190 105 H300 M300 105 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
-  <text x="245" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">gyroscope</text>
+  <path d="M250 175 H340 M340 175 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
+  <text x="295" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">gyroscope</text>
 
-  <use href="#laptop" x="350" y="45"/>
-  <use href="#pointer" x="376" y="108" opacity="0.3"/>
-  <use href="#motion" x="378" y="108" fill="none" stroke="#d9534f" stroke-width="3" stroke-dasharray="5 4"/>
-  <use href="#pointer" x="478" y="74"/>
-  <text x="425" y="178" text-anchor="middle" font-size="15" fill="#24292f">pointer follows the phone</text>
+  <use href="#laptop" x="390" y="110"/>
+  <use href="#pointer" x="414" y="192" opacity="0.3"/>
+  <g transform="translate(416,192) scale(0.5)">
+    <use href="#motion" fill="none" stroke="#d9534f" stroke-width="6" stroke-dasharray="10 8"/>
+  </g>
+  <use href="#pointer" x="516" y="172"/>
+  <text x="465" y="243" text-anchor="middle" font-size="15" fill="#24292f">pointer follows the phone</text>
 
-  <!-- Row 2: button released: turning is ignored, the screen is a touchpad -->
-  <use href="#phone" x="40" y="215"/>
-  <rect x="48" y="303" width="74" height="18" rx="8" fill="#ffffff" stroke="#3d5a73" stroke-width="2"/>
-  <use href="#finger" x="70" y="262"/>
-  <path d="M78 262 H110 M110 262 l-9 -6 m9 6 l-9 6" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" fill="none"/>
-  <text x="85" y="392" text-anchor="middle" font-size="15" fill="#24292f">released: a touchpad</text>
+  <!-- Row 2: button released: moving the phone is ignored, the screen is a touchpad -->
+  <use href="#phone" x="60" y="300"/>
+  <rect x="68" y="388" width="74" height="18" rx="8" fill="#ffffff" stroke="#3d5a73" stroke-width="2"/>
+  <use href="#finger" x="74" y="360"/>
+  <g transform="translate(74,360) scale(0.75)">
+    <use href="#swipe" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" marker-end="url(#headGreen)"/>
+  </g>
+  <text x="105" y="476" text-anchor="middle" font-size="15" fill="#24292f">released: a touchpad</text>
 
-  <path d="M190 290 H300 M300 290 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
-  <text x="245" y="313" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">touch only</text>
+  <path d="M250 375 H340 M340 375 l-10 -7 m10 7 l-10 7" stroke="#57606a" stroke-width="3" fill="none"/>
+  <text x="295" y="398" text-anchor="middle" font-size="15" font-weight="bold" fill="#24292f">touch only</text>
 
-  <use href="#laptop" x="350" y="240"/>
-  <path d="M390 290 H440" stroke="#2e7d32" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
-  <use href="#pointer" x="444" y="282"/>
-  <text x="425" y="373" text-anchor="middle" font-size="15" fill="#24292f">only touch moves it</text>
+  <use href="#laptop" x="390" y="325"/>
+  <use href="#pointer" x="418" y="378" opacity="0.3"/>
+  <g transform="translate(420,378) scale(1.1)">
+    <use href="#swipe" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="5 4"/>
+  </g>
+  <use href="#pointer" x="508" y="361"/>
+  <text x="465" y="458" text-anchor="middle" font-size="15" fill="#24292f">only touch moves it</text>
   </g>
 </svg>
