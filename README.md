@@ -1,22 +1,24 @@
 # KDE Connect - Android app (personal fork)
 
-> **Personal fork.** This `personal` branch is upstream KDE Connect plus the two Remote input
+> **Personal fork.** This `personal` branch is upstream KDE Connect plus the Remote input
 > features below, and this note. The features themselves live on the clean
 > [`gyro-hold`](../../tree/gyro-hold) branch (no README changes), ready for a possible upstream
 > merge request. `master` is the untouched upstream state the work is based on.
 
 ## Added in this fork
 
-Both features are in **Remote input → ⚙ Remote input settings**, off by default, and change nothing
-until switched on.
+All in **Remote input**. The gyroscope and pinch features are switched on in
+**⚙ Remote input settings** (off by default); dictation is the 🎤 button in the toolbar.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/personal/remote-input-hold-button.png" alt="Remote input with the Hold to move with gyroscope button above the mouse buttons"></td>
-<td width="50%"><img src="docs/personal/remote-input-settings.png" alt="Remote input settings with Pinch to zoom, Enable gyroscope mouse and Hold a button to use the gyroscope switched on"></td>
+<td width="33%"><img src="docs/personal/remote-input-hold-button.png" alt="Remote input with the Hold to move with gyroscope button above the mouse buttons"></td>
+<td width="33%"><img src="docs/personal/remote-input-dictation.png" alt="Remote input with the dictation panel open: language button HU, microphone, punctuation buttons and the recognized text; the button block moved up"></td>
+<td width="33%"><img src="docs/personal/remote-input-settings.png" alt="Remote input settings with Pinch to zoom, Enable gyroscope mouse and Hold a button to use the gyroscope switched on"></td>
 </tr>
 <tr>
-<td align="center"><sub>The hold button in Remote input</sub></td>
+<td align="center"><sub>The hold button</sub></td>
+<td align="center"><sub>Dictation, buttons moved up</sub></td>
 <td align="center"><sub>The new settings</sub></td>
 </tr>
 </table>
@@ -31,10 +33,16 @@ input shows a wide **Hold to move with gyroscope** button above the mouse button
 
 - while the button is held, turning the phone moves the pointer (aim, then release);
 - when it is released, gyroscope input is ignored and the screen is a normal touchpad again
-  (move, tap to click, two fingers to scroll).
+  (move, tap to click, two fingers to scroll);
+- a quick tap on the button (under 0.2 s) is a left click, so you can aim and click with one thumb.
+
+**Movable buttons.** The gyroscope button and the mouse buttons form one block with a small grab
+handle on top. Drag the handle to move the block up or down to where your thumb reaches it best;
+the position is remembered per computer.
 
 Code: `MousePadActivity.kt` (`onSensorChanged` returns early unless the button is held;
-`setupGyroHoldButton()` tracks the press), `activity_mousepad.xml`, `mousepadplugin_preferences.xml`.
+`setupGyroHoldButton()` tracks the press and the quick tap; `setupControlsDrag()` moves the block),
+`activity_mousepad.xml`, `mousepadplugin_preferences.xml`.
 
 ### Pinch to zoom
 
@@ -52,6 +60,30 @@ same shortcuts bound to their zoom.
 
 Code: `MousePadActivity.kt` (`trackPinch()`, scroll gated in `onScroll`), `MousePadPlugin.kt`
 (`sendZoom()`).
+
+### Dictation
+
+<img src="docs/personal/dictation.svg" alt="Speaking into the phone fills the dictation panel word by word; send pastes the text on the computer where the cursor is" width="520">
+
+The 🎤 button in the Remote input toolbar opens a dictation panel and starts listening:
+
+- what you say appears **word by word** in an editable text box (the phrase still being recognized
+  in grey); nothing goes to the computer until you press **send**, so you can pause to think,
+  correct a word, or add punctuation with the quick buttons (`. , ? ! :` by default);
+- **send** puts the text on the computer's clipboard and pastes it with Ctrl+V where the cursor is,
+  so every character arrives, also letters missing from the computer's keyboard layout (e.g.
+  Hungarian ő, ű on an English layout). It can be switched to plain typing in the settings;
+- the **language button** (e.g. `HU`, `EN`) switches the recognition language with one tap,
+  independent of the keyboard. By default it cycles through the languages of your keyboards
+  (e.g. Gboard's); a fixed list can be set in the settings;
+- listening continues until you press the mic again. On Android 13+ it is one continuous session,
+  so the recognizer's start tone does not repeat after every pause.
+
+Recognition is Android's speech recognizer (on Pixel phones the same Google engine as Gboard's
+voice typing; online or on-device depending on the language). Needs the microphone permission.
+
+Code: `DictationController.kt`, `MousePadPlugin.kt` (`sendTextViaClipboard()`), `menu_mousepad.xml`,
+`activity_mousepad.xml`.
 
 ### Build and install next to the Play Store app
 
