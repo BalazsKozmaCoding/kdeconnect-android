@@ -40,10 +40,11 @@
     <path d="M78 112 L122 112 Q129 112 131 119 L152 236 Q154 248 142 248 L58 248 Q46 248 48 236 L69 119 Q71 112 78 112 Z"
           fill="#ffffff" stroke="#3d5a73" stroke-width="3" stroke-linejoin="round"/>
     <path d="M92 118 H108" stroke="#3d5a73" stroke-width="3" stroke-linecap="round"/>
-    <path d="M60 198 L140 198 L144 216 L56 216 Z" fill="#d9534f"/>
-    <ellipse cx="100" cy="207" rx="13" ry="10" fill="#3d5a73" opacity="0.18"/>
-    <ellipse cx="100" cy="207" rx="6" ry="5" fill="#3d5a73"/>
-    <path d="M55 224 L97 224 L97 239 L53 239 Z M103 224 L145 224 L147 239 L103 239 Z" fill="#3d5a73"/>
+    <!-- Rounded shapes: a thin polygon with a thick round-joined stroke of the same colour -->
+    <path d="M65.5 210 L134.5 210 L135 214 L65 214 Z" fill="#d9534f" stroke="#d9534f" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="212" rx="13" ry="10" fill="#3d5a73" opacity="0.18"/>
+    <ellipse cx="100" cy="212" rx="6" ry="5" fill="#3d5a73"/>
+    <path d="M62.5 231 L91 231 L91 234 L62 234 Z M109 231 L137.5 231 L138 234 L109 234 Z" fill="#3d5a73" stroke="#3d5a73" stroke-width="12" stroke-linejoin="round"/>
     <!-- "remote control" rays from the far end -->
     <path d="M86 98 L80 80 M100 96 V76 M114 98 L120 80" stroke="#57606a" stroke-width="2.5" stroke-linecap="round"/>
   </g>
@@ -65,7 +66,7 @@
 
   <!-- Row 2: button released: moving the phone is ignored, the screen is a touchpad -->
   <use href="#phone" x="60" y="300"/>
-  <rect x="68" y="388" width="74" height="18" rx="8" fill="#ffffff" stroke="#3d5a73" stroke-width="2"/>
+  <rect x="68" y="410" width="74" height="18" rx="8" fill="#ffffff" stroke="#3d5a73" stroke-width="2"/>
   <use href="#finger" x="74" y="360"/>
   <g transform="translate(74,360) scale(0.75)">
     <use href="#swipe" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" marker-end="url(#headGreen)"/>
