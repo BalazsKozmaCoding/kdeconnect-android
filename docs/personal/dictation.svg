@@ -1,34 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif">
   <rect x="0" y="0" width="600" height="340" rx="16" fill="#f6f8fa"/>
 
-  <!-- Speaking: sound waves towards the phone -->
-  <g fill="none" stroke="#d9534f" stroke-width="4" stroke-linecap="round">
-    <path d="M44 150 Q54 165 44 180"/>
-    <path d="M30 138 Q48 165 30 192"/>
-    <path d="M16 126 Q42 165 16 204"/>
-  </g>
-  <text x="44" y="236" text-anchor="middle" font-size="14" fill="#24292f">speak</text>
+  <!-- Speaking: a talking head (Material "record_voice_over" icon) -->
+  <g transform="translate(6,118) scale(2.9)"><path fill="#d9534f" d="M9 13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm6.08-7.95c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27l-1.68 1.69zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></g>
+  <text x="38" y="208" text-anchor="middle" font-size="14" fill="#24292f">speak</text>
 
   <!-- Phone with the dictation panel -->
   <rect x="80" y="20" width="170" height="290" rx="20" fill="#ffffff" stroke="#3d5a73" stroke-width="3"/>
   <rect x="148" y="30" width="34" height="5" rx="2.5" fill="#3d5a73"/>
-  <!-- toolbar: keyboard, mic (active), settings -->
-  <rect x="168" y="48" width="16" height="11" rx="2" fill="none" stroke="#3d5a73" stroke-width="2"/>
-  <circle cx="204" cy="53" r="9" fill="#d9534f" opacity="0.2"/>
-  <rect x="201" y="46" width="6" height="10" rx="3" fill="#d9534f"/>
-  <path d="M198 54 Q204 62 210 54 M204 59 V62" stroke="#d9534f" stroke-width="1.6" fill="none"/>
-  <circle cx="228" cy="53" r="5" fill="none" stroke="#3d5a73" stroke-width="2.4" stroke-dasharray="2.5 1.6"/>
-
+  <!-- toolbar: the app's keyboard, mic (active) and settings icons -->
+  <g transform="translate(164,42) scale(0.9)"><path fill="#3d5a73" d="M20,5L4,5c-1.1,0 -1.99,0.9 -1.99,2L2,17c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2L22,7c0,-1.1 -0.9,-2 -2,-2zM11,8h2v2h-2L11,8zM11,11h2v2h-2v-2zM8,8h2v2L8,10L8,8zM8,11h2v2L8,13v-2zM7,13L5,13v-2h2v2zM7,10L5,10L5,8h2v2zM16,17L8,17v-2h8v2zM16,13h-2v-2h2v2zM16,10h-2L14,8h2v2zM19,13h-2v-2h2v2zM19,10h-2L17,8h2v2z"/></g>
+  <circle cx="204" cy="53" r="12" fill="#d9534f" opacity="0.18"/>
+  <g transform="translate(193.2,42.2) scale(0.9)"><path fill="#d9534f" d="M 16.766667,8.7612589 v 2.5197071 c 0,2.182796 -2.138935,3.959544 -4.766667,3.959544 -2.6277329,0 -4.7666673,-1.776748 -4.7666673,-3.959544 V 8.7612589 H 5.4999999 v 2.5197071 c 0,2.732804 2.4587328,4.991913 5.6333321,5.345392 v 2.933663 H 8.0999999 v 1.439831 H 15.9 V 19.560021 H 12.866667 V 16.626358 C 16.041267,16.272879 18.5,14.01377 18.5,11.280966 V 8.7612589 Z M 12,13.800679 A 3.0333332,2.5197106 0 0 1 8.9666671,11.280966 V 5.5216304 a 3.0333332,2.5197106 0 1 1 6.0666649,0 V 11.280966 A 3.0333332,2.5197106 0 0 1 12,13.800679 Z"/></g>
+  <g transform="translate(219,42) scale(0.0225)"><path fill="#3d5a73" d="M555,880L405,880Q390,880 379,870Q368,860 366,845L354,752Q341,747 329.5,740Q318,733 307,725L220,761Q206,766 192,762Q178,758 170,745L96,616Q88,603 91,588Q94,573 106,564L181,507Q180,500 180,493.5Q180,487 180,480Q180,473 180,466.5Q180,460 181,453L106,396Q94,387 91,372Q88,357 96,344L170,215Q177,201 191.5,197.5Q206,194 220,199L307,235Q318,227 330,220Q342,213 354,208L366,115Q368,100 379,90Q390,80 405,80L555,80Q570,80 581,90Q592,100 594,115L606,208Q619,213 630.5,220Q642,227 653,235L740,199Q754,194 768,198Q782,202 790,215L864,344Q872,357 869,372Q866,387 854,396L779,453Q780,460 780,466.5Q780,473 780,480Q780,487 780,493.5Q780,500 778,507L853,564Q865,573 868,588Q871,603 863,616L789,744Q781,757 766.5,761.5Q752,766 738,761L653,725Q642,733 630,740Q618,747 606,752L594,845Q592,860 581,870Q570,880 555,880ZM482,620Q540,620 581,579Q622,538 622,480Q622,422 581,381Q540,340 482,340Q423,340 382.5,381Q342,422 342,480Q342,538 382.5,579Q423,620 482,620Z"/></g>
   <!-- panel -->
   <rect x="90" y="150" width="150" height="118" rx="12" fill="#e7edf3"/>
   <rect x="97" y="158" width="30" height="20" rx="10" fill="#ffffff" stroke="#3d5a73" stroke-width="1.6"/>
   <text x="112" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#3d5a73">EN</text>
   <circle cx="142" cy="168" r="10" fill="#3d5a73"/>
-  <rect x="139.5" y="162" width="5" height="8" rx="2.5" fill="#ffffff"/>
-  <path d="M137.5 168 Q142 175 146.5 168" stroke="#ffffff" stroke-width="1.4" fill="none"/>
+  <g transform="translate(134.8,160.8) scale(0.6)"><path fill="#ffffff" d="M 16.766667,8.7612589 v 2.5197071 c 0,2.182796 -2.138935,3.959544 -4.766667,3.959544 -2.6277329,0 -4.7666673,-1.776748 -4.7666673,-3.959544 V 8.7612589 H 5.4999999 v 2.5197071 c 0,2.732804 2.4587328,4.991913 5.6333321,5.345392 v 2.933663 H 8.0999999 v 1.439831 H 15.9 V 19.560021 H 12.866667 V 16.626358 C 16.041267,16.272879 18.5,14.01377 18.5,11.280966 V 8.7612589 Z M 12,13.800679 A 3.0333332,2.5197106 0 0 1 8.9666671,11.280966 V 5.5216304 a 3.0333332,2.5197106 0 1 1 6.0666649,0 V 11.280966 A 3.0333332,2.5197106 0 0 1 12,13.800679 Z"/></g>
   <text x="158" y="172" font-size="9.5" fill="#57606a">Listening…</text>
   <circle cx="226" cy="168" r="10" fill="#3d5a73"/>
-  <path d="M221 163 L232 168 L221 173 L223 168 Z" fill="#ffffff"/>
+  <g transform="translate(219.6,161.6) scale(0.55)"><path fill="#ffffff" d="M2.01,21L23,12 2.01,3 2,10l15,2 -15,2z"/></g>
   <!-- punctuation row -->
   <g font-size="12" font-weight="bold" fill="#3d5a73" text-anchor="middle">
     <rect x="97" y="186" width="24" height="18" rx="6" fill="#ffffff" stroke="#3d5a73" stroke-width="1.2"/><text x="109" y="199">.</text>

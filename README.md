@@ -7,21 +7,14 @@
 
 ## Added in this fork
 
-All in **Remote input**. The gyroscope and pinch features are switched on in
-**⚙ Remote input settings** (off by default); dictation is the 🎤 button in the toolbar.
+All in **Remote input**:
 
-<table>
-<tr>
-<td width="33%"><img src="docs/personal/remote-input-hold-button.png" alt="Remote input with the Hold to move with gyroscope button above the mouse buttons"></td>
-<td width="33%"><img src="docs/personal/remote-input-dictation.png" alt="Remote input with the dictation panel open: language button HU, microphone, punctuation buttons and the recognized text; the button block moved up"></td>
-<td width="33%"><img src="docs/personal/remote-input-settings.png" alt="Remote input settings with Pinch to zoom, Enable gyroscope mouse and Hold a button to use the gyroscope switched on"></td>
-</tr>
-<tr>
-<td align="center"><sub>The hold button</sub></td>
-<td align="center"><sub>Dictation, buttons moved up</sub></td>
-<td align="center"><sub>The new settings</sub></td>
-</tr>
-</table>
+- [Hold a button to use the gyroscope](#hold-a-button-to-use-the-gyroscope), with a quick tap to click
+  and buttons you can move to where your thumb is;
+- [Pinch to zoom](#pinch-to-zoom) the desktop;
+- [Dictation](#dictation) with the <img src="docs/personal/icon-mic.svg" height="18" alt="microphone icon" align="center"> button: see the text first, then send it.
+
+The gyroscope and pinch features are switched on in **⚙ Remote input settings** (off by default).
 
 ### Hold a button to use the gyroscope
 
@@ -65,7 +58,7 @@ Code: `MousePadActivity.kt` (`trackPinch()`, scroll gated in `onScroll`), `Mouse
 
 <img src="docs/personal/dictation.svg" alt="Speaking into the phone fills the dictation panel word by word; send pastes the text on the computer where the cursor is" width="520">
 
-The 🎤 button in the Remote input toolbar opens a dictation panel and starts listening:
+The <img src="docs/personal/icon-mic.svg" height="18" alt="microphone icon" align="center"> button in the Remote input toolbar opens a dictation panel and starts listening:
 
 - what you say appears **word by word** in an editable text box (the phrase still being recognized
   in grey); nothing goes to the computer until you press **send**, so you can pause to think,
@@ -84,6 +77,25 @@ voice typing; online or on-device depending on the language). Needs the micropho
 
 Code: `DictationController.kt`, `MousePadPlugin.kt` (`sendTextViaClipboard()`), `menu_mousepad.xml`,
 `activity_mousepad.xml`.
+
+### Screenshots and settings
+
+<table>
+<tr>
+<td width="33%"><img src="docs/personal/remote-input-hold-button.png" alt="Remote input with the Hold to move with gyroscope button above the mouse buttons"></td>
+<td width="33%"><img src="docs/personal/remote-input-dictation.png" alt="Remote input with the dictation panel open: language button HU, microphone, punctuation buttons and the recognized text; the button block moved up"></td>
+<td width="33%"><img src="docs/personal/remote-input-settings.png" alt="Remote input settings with Pinch to zoom, Enable gyroscope mouse and Hold a button to use the gyroscope switched on"></td>
+</tr>
+<tr>
+<td align="center"><sub>The hold button</sub></td>
+<td align="center"><sub>Dictation, buttons moved up</sub></td>
+<td align="center"><sub>The new settings</sub></td>
+</tr>
+</table>
+
+New settings in **⚙ Remote input settings**: *Pinch to zoom*, *Hold a button to use the gyroscope*
+(under *Enable gyroscope mouse*), *Dictation languages* (empty = the keyboard's languages),
+*Quick punctuation buttons*, *Send dictation through the clipboard*.
 
 ### Build and install next to the Play Store app
 
