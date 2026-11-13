@@ -22,7 +22,7 @@
   <!-- panel -->
   <rect x="90" y="150" width="150" height="118" rx="12" fill="#e7edf3"/>
   <rect x="97" y="158" width="30" height="20" rx="10" fill="#ffffff" stroke="#3d5a73" stroke-width="1.6"/>
-  <text x="112" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#3d5a73">HU</text>
+  <text x="112" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#3d5a73">EN</text>
   <circle cx="142" cy="168" r="10" fill="#3d5a73"/>
   <rect x="139.5" y="162" width="5" height="8" rx="2.5" fill="#ffffff"/>
   <path d="M137.5 168 Q142 175 146.5 168" stroke="#ffffff" stroke-width="1.4" fill="none"/>
@@ -38,7 +38,7 @@
     <rect x="209" y="186" width="24" height="18" rx="6" fill="#ffffff" stroke="#3d5a73" stroke-width="1.2"/><text x="221" y="199">:</text>
   </g>
   <!-- text: final words black, the phrase still being recognized grey italic -->
-  <text x="98" y="228" font-size="12.5" fill="#24292f">egy kettő <tspan fill="#8c959f" font-style="italic">három</tspan></text>
+  <text x="98" y="228" font-size="12.5" fill="#24292f">one two <tspan fill="#8c959f" font-style="italic">three</tspan></text>
   <path d="M98 240 H232" stroke="#3d5a73" stroke-width="1.2"/>
   <text x="98" y="256" font-size="9" fill="#57606a">word by word, editable</text>
   <!-- mouse buttons -->
@@ -54,8 +54,8 @@
   <rect x="392" y="100" width="186" height="118" rx="7" fill="#ffffff" stroke="#3d5a73" stroke-width="3"/>
   <rect x="378" y="218" width="214" height="10" rx="4" fill="#3d5a73"/>
   <rect x="408" y="138" width="154" height="30" rx="4" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
-  <text x="415" y="158" font-size="13" fill="#24292f">egy kettő három.</text>
-  <path d="M523 144 V162" stroke="#24292f" stroke-width="1.6"/>
+  <text x="415" y="158" font-size="13" fill="#24292f">one two three.</text>
+  <path d="M506 144 V162" stroke="#24292f" stroke-width="1.6"/>
   <text x="485" y="252" text-anchor="middle" font-size="14" fill="#24292f">pasted where the cursor is</text>
-  <text x="485" y="272" text-anchor="middle" font-size="12" fill="#57606a">(also ő, ű and any other character)</text>
+  <text x="485" y="272" text-anchor="middle" font-size="12" fill="#57606a">(any character, also é, ő, ü, ñ …)</text>
 </svg>
