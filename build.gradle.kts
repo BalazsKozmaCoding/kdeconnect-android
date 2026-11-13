@@ -10,6 +10,7 @@ import org.objectweb.asm.ClassVisitor
 import org.objectweb.asm.MethodVisitor
 import org.objectweb.asm.Opcodes.CHECKCAST
 import org.objectweb.asm.Opcodes.INVOKESTATIC
+import java.util.Properties
 
 buildscript {
     dependencies {
@@ -79,6 +80,17 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // Personal fork: signing key kept outside git (keystore/ is excluded locally).
+        val personalProps = rootProject.file("keystore/personal.properties")
+        if (personalProps.exists()) {
+            val p = Properties().apply { personalProps.inputStream().use { load(it) } }
+            create("personal") {
+                storeFile = rootProject.file("keystore/" + p.getProperty("storeFile"))
+                storePassword = p.getProperty("storePassword")
+                keyAlias = p.getProperty("keyAlias")
+                keyPassword = p.getProperty("keyPassword")
+            }
+        }
     }
     buildTypes {
         getByName("debug") {
@@ -91,6 +103,15 @@ android {
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
+        }
+        // Personal fork: an optimized (release-like) build that installs next to the Play Store
+        // app, named "KDE Connect+" (src/personal), signed with the personal key.
+        create("personal") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".personal"
+            versionNameSuffix = "-personal"
+            matchingFallbacks += listOf("release")
+            signingConfig = signingConfigs.findByName("personal")
         }
     }
     lint {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Personal fork build: its own app name, so it is easy to tell apart from the Play Store app. -->
+<resources>
+    <string name="kde_connect">KDE Connect+</string>
+    <string name="remote_keyboard_service">KDE Connect+ Remote Keyboard</string>
+</resources>
