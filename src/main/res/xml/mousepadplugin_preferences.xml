@@ -63,6 +63,13 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:key="@string/mousepad_scroll_direction"
         android:title="@string/mousepad_scroll_direction_title" />
 
+    <SwitchPreference
+        android:id="@+id/mousepad_pinch_zoom_pref"
+        android:defaultValue="false"
+        android:key="@string/mousepad_pinch_zoom"
+        android:title="@string/mousepad_pinch_zoom_title"
+        android:summary="@string/mousepad_pinch_zoom_summary" />
+
     <SeekBarPreference
         android:id="@+id/mousepad_scroll_sensitivity_pref"
         android:defaultValue="100"

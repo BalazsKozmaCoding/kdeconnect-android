@@ -182,6 +182,17 @@ class MousePadPlugin : Plugin() {
         device.sendPacket(np)
     }
 
+    /**
+     * Zoom the desktop one step, using the desktop's zoom shortcuts (Meta+= / Meta+-, KWin's defaults).
+     * The protocol has no zoom field, but "key" with the "super" modifier reaches the desktop as that shortcut.
+     */
+    fun sendZoom(zoomIn: Boolean) {
+        val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
+        np["super"] = true
+        np["key"] = if (zoomIn) "=" else "-"
+        sendPacket(np)
+    }
+
     fun sendText(content: String) {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["key"] = content

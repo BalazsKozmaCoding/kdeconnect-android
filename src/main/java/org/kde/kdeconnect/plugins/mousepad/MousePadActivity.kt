@@ -20,6 +20,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.core.content.getSystemService
@@ -33,6 +34,7 @@ import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.ActivityMousepadBinding
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.pow
 
 class MousePadActivity :
@@ -61,6 +63,17 @@ class MousePadActivity :
     // "Hold to use" mode: gyroscope input only moves the pointer while gyroHoldButton is held down.
     private var gyroHoldToUse: Boolean = false
     private var gyroHeld: Boolean = false
+
+    // Pinch to zoom: a two-finger gesture is either a scroll or a pinch, decided by what changes first.
+    private enum class TwoFingerMode { NONE, UNDECIDED, SCROLL, PINCH }
+    private var pinchZoomEnabled: Boolean = false
+    private var twoFingerMode = TwoFingerMode.NONE
+    private var pinchStartSpan = 0f
+    private var pinchStartFocusX = 0f
+    private var pinchStartFocusY = 0f
+    private var pinchLastStepSpan = 0f
+    private var pinchHappened = false // suppresses the two-finger tap (right click) after a pinch
+    private var touchSlop = 0f
     private var doubleTapDragEnabled: Boolean = false
     private var gyroscopeSensitivity: Int = 100
     private var isScrolling: Boolean = false
@@ -159,6 +172,7 @@ class MousePadActivity :
         mMousePadGestureDetector = MousePadGestureDetector(this)
         mDetector.setOnDoubleTapListener(this)
         mSensorManager = getSystemService<SensorManager>()
+        touchSlop = ViewConfiguration.get(this).scaledTouchSlop.toFloat()
 
         keyListenerView = binding.keyListener
         keyListenerView.setDeviceId(deviceId)
@@ -283,6 +297,9 @@ class MousePadActivity :
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (pinchZoomEnabled) {
+            trackPinch(event)
+        }
         if (mMousePadGestureDetector.onTouchEvent(event)) {
             return true
         }
@@ -377,6 +394,11 @@ class MousePadActivity :
 
         isScrolling = true
 
+        // While a two-finger gesture may still turn out to be a pinch, or is one, don't scroll.
+        if (pinchZoomEnabled && twoFingerMode != TwoFingerMode.SCROLL) {
+            return true
+        }
+
         var filteredDistanceX = distanceX
         var filteredDistanceY = distanceY
 
@@ -455,6 +477,9 @@ class MousePadActivity :
     }
 
     override fun onDoubleFingerTap(ev: MotionEvent): Boolean {
+        if (pinchHappened) {
+            return true // a quick pinch is not a two-finger tap
+        }
         when (doubleTapAction) {
             ClickType.LEFT -> sendLeftClick()
             ClickType.RIGHT -> sendRightClick()
@@ -547,6 +572,8 @@ class MousePadActivity :
         }
         binding.gyroHoldButton.visibility = if (gyroHoldToUse) View.VISIBLE else View.GONE
 
+        pinchZoomEnabled = p.getBoolean(getString(R.string.mousepad_pinch_zoom), false)
+
         val singleTapSetting = p.getString(
             getString(R.string.mousepad_single_tap_key),
             getString(R.string.mousepad_default_single),
@@ -613,6 +640,75 @@ class MousePadActivity :
     }
 
     /**
+     * Pinch to zoom. When exactly two fingers are down, decide whether the gesture is a scroll (the
+     * fingers move together) or a pinch (the distance between them changes), whichever shows first.
+     * During a pinch, every PINCH_ZOOM_STEP change of the finger distance sends one zoom step.
+     */
+    private fun trackPinch(event: MotionEvent) {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                twoFingerMode = TwoFingerMode.NONE
+                pinchHappened = false
+            }
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                if (event.pointerCount == 2) {
+                    twoFingerMode = TwoFingerMode.UNDECIDED
+                    pinchStartSpan = span(event)
+                    pinchLastStepSpan = pinchStartSpan
+                    pinchStartFocusX = (event.getX(0) + event.getX(1)) / 2
+                    pinchStartFocusY = (event.getY(0) + event.getY(1)) / 2
+                } else {
+                    twoFingerMode = TwoFingerMode.NONE // three or more fingers: not a pinch
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                if (event.pointerCount != 2) return
+                val span = span(event)
+                when (twoFingerMode) {
+                    TwoFingerMode.UNDECIDED -> {
+                        val spanChange = abs(span - pinchStartSpan)
+                        val focusMove = hypot(
+                            (event.getX(0) + event.getX(1)) / 2 - pinchStartFocusX,
+                            (event.getY(0) + event.getY(1)) / 2 - pinchStartFocusY,
+                        )
+                        if (spanChange > 2 * touchSlop && spanChange > PINCH_DOMINANCE * focusMove) {
+                            twoFingerMode = TwoFingerMode.PINCH
+                            pinchHappened = true
+                        } else if ((focusMove > 1.5f * touchSlop && spanChange < focusMove) || focusMove > 4 * touchSlop) {
+                            // Mostly a translation (in a one-finger-still pinch the focus moves only half
+                            // as fast as the span changes, so that is caught as a pinch above first).
+                            twoFingerMode = TwoFingerMode.SCROLL
+                        }
+                    }
+                    TwoFingerMode.PINCH -> {
+                        if (pinchLastStepSpan > 0f) {
+                            val ratio = span / pinchLastStepSpan
+                            if (ratio >= PINCH_ZOOM_STEP) {
+                                plugin.sendZoom(zoomIn = true)
+                                pinchLastStepSpan = span
+                            } else if (ratio <= 1 / PINCH_ZOOM_STEP) {
+                                plugin.sendZoom(zoomIn = false)
+                                pinchLastStepSpan = span
+                            }
+                        }
+                    }
+                    else -> {}
+                }
+            }
+            MotionEvent.ACTION_POINTER_UP -> {
+                // The gesture ends when a finger lifts; the remaining finger does not restart it.
+                if (twoFingerMode != TwoFingerMode.NONE) {
+                    twoFingerMode = TwoFingerMode.NONE
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> twoFingerMode = TwoFingerMode.NONE
+        }
+    }
+
+    private fun span(event: MotionEvent): Float =
+        hypot(event.getX(0) - event.getX(1), event.getY(0) - event.getY(1))
+
+    /**
      * In "hold to use" mode the gyroscope moves the pointer only while this button is held down.
      * The listener returns false, so the button still handles the touch itself (pressed look, ripple)
      * and the touch never reaches the touchpad handling in onTouchEvent.
@@ -646,6 +742,8 @@ class MousePadActivity :
 
         private const val MIN_DISTANCE_TO_SEND_SCROLL = 2.5f // touch gesture scroll
         private const val DIRECTION_LOCK_RATIO = 0.5f
+        private const val PINCH_ZOOM_STEP = 1.25f // finger distance ratio for one zoom step
+        private const val PINCH_DOMINANCE = 1.5f // span change must beat focus movement by this much
         private const val STANDARD_DPI = 240.0f // = hdpi
         private const val MIN_DRAGGING_DISTANCE_SQUARED = 25.0f // distance squared to move after a double tap to start dragging
     }
