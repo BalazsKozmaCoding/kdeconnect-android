@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Personal fork build: "KDE Connect+" in every language that has its own translation of the name (generated). -->
+<resources>
+    <string name="kde_connect">جسر كِيدِي+</string>
+    <string name="remote_keyboard_service">لوحة مفاتيح بعيده لجسر كِيدِي+</string>
+</resources>
