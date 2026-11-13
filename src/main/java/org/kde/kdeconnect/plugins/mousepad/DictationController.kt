@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
@@ -130,6 +131,15 @@ class DictationController(
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // One long session that reports each phrase as a segment, instead of stopping after
+                // every pause: the recognizer beeps at every start, so restarting would beep a lot.
+                putExtra(
+                    RecognizerIntent.EXTRA_SEGMENTED_SESSION,
+                    RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,
+                )
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, SEGMENTED_SESSION_SILENCE_MS)
+            }
         }
         r.startListening(intent)
     }
@@ -151,7 +161,7 @@ class DictationController(
         commitPartial(null)
         val toSend = text.toString().trim()
         if (toSend.isEmpty()) return
-        sendText(toSend)
+        sendText("$toSend ") // trailing space, so consecutive sends do not run together
         text.clear()
         partialStart = -1
         binding.dictationText.clearFocus()
@@ -212,6 +222,17 @@ class DictationController(
             showPartial(partial)
         }
 
+        // Segmented session (Android 13+): each phrase arrives here, the session keeps listening.
+        override fun onSegmentResults(segmentResults: Bundle) {
+            val segment = segmentResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+            if (!segment.isNullOrEmpty()) commitPartial(segment) else commitPartial(null)
+        }
+
+        override fun onEndOfSegmentedSession() {
+            commitPartial(null)
+            if (listening) listenOnce() // only after a long silence
+        }
+
         override fun onResults(results: Bundle?) {
             val final = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
             if (!final.isNullOrEmpty()) commitPartial(final) else commitPartial(null)
@@ -250,5 +271,6 @@ class DictationController(
 
     companion object {
         private const val MAX_RETRIES = 3
+        private const val SEGMENTED_SESSION_SILENCE_MS = 120_000L
     }
 }
