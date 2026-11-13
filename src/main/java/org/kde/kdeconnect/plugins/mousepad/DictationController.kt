@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Typeface
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
@@ -49,6 +50,7 @@ class DictationController(
     private var languages: List<String> = emptyList()
     private var languageIndex = 0
     private var retries = 0
+    private var weMutedMedia = false
 
     /** Start of the partial (not yet final) text in the text box; everything before it is final. */
     private var partialStart = -1
@@ -94,6 +96,8 @@ class DictationController(
     fun onPause() = stopListening()
 
     fun onDestroy() {
+        listening = false
+        unmuteBeepsNow()
         recognizer?.destroy()
         recognizer = null
     }
@@ -108,6 +112,7 @@ class DictationController(
             return
         }
         listening = true
+        muteBeeps()
         updateListeningState()
         listenOnce()
     }
@@ -118,6 +123,41 @@ class DictationController(
         recognizer?.cancel()
         commitPartial(null) // keep what was shown, as final text
         updateListeningState()
+        unmuteBeepsLater()
+    }
+
+    /**
+     * The recognizer plays its start/stop tones on the media stream. While dictation is listening,
+     * mute media volume (if the setting is on and it is not muted already), and restore it after.
+     */
+    private fun muteBeeps() {
+        if (weMutedMedia) return
+        if (!prefs.getBoolean(context.getString(R.string.mousepad_dictation_mute_beep), true)) return
+        val audio = context.getSystemService(AudioManager::class.java) ?: return
+        if (audio.isStreamMute(AudioManager.STREAM_MUSIC)) return
+        try {
+            audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0)
+            weMutedMedia = true
+        } catch (e: SecurityException) {
+            Log.w("DictationController", "Could not mute media volume", e)
+        }
+    }
+
+    private fun unmuteBeepsLater() {
+        if (!weMutedMedia) return
+        // A little later, so the stop tone is muted too.
+        binding.dictationMic.postDelayed({ if (!listening) unmuteBeepsNow() }, UNMUTE_DELAY_MS)
+    }
+
+    private fun unmuteBeepsNow() {
+        if (!weMutedMedia) return
+        weMutedMedia = false
+        val audio = context.getSystemService(AudioManager::class.java) ?: return
+        try {
+            audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0)
+        } catch (e: SecurityException) {
+            Log.w("DictationController", "Could not unmute media volume", e)
+        }
     }
 
     private fun listenOnce() {
@@ -258,6 +298,7 @@ class DictationController(
                     listening = false
                     commitPartial(null)
                     updateListeningState()
+                    unmuteBeepsLater()
                     val msg = if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
                         context.getString(R.string.mousepad_dictation_no_permission)
                     } else {
@@ -272,5 +313,6 @@ class DictationController(
     companion object {
         private const val MAX_RETRIES = 3
         private const val SEGMENTED_SESSION_SILENCE_MS = 120_000L
+        private const val UNMUTE_DELAY_MS = 800L
     }
 }

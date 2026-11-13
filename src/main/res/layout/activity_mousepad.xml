@@ -28,8 +28,9 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
             android:id="@+id/mousepad_info"
             style="@android:style/TextAppearance.Medium"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_height="match_parent"
+            android:layout_alignParentTop="true"
+            android:layout_above="@id/bottom_controls"
             android:gravity="center"
             android:padding="12dip"
             android:importantForAccessibility="no"
@@ -40,7 +41,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:focusedByDefault="true"
-            android:layout_above="@id/mouse_buttons"
+            android:layout_above="@id/bottom_controls"
             android:contentDescription="@string/mousepad_info_no_gestures"
             />
 
@@ -50,8 +51,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
                 style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_above="@id/gyro_hold_button"
-                android:layout_alignWithParentIfMissing="true"
+                android:layout_above="@id/bottom_controls"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginBottom="4dp"
                 android:clickable="true"
@@ -128,52 +128,73 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Shown only in "hold to use the gyroscope" mode: the gyroscope moves the pointer while it is held. -->
-        <com.google.android.material.button.MaterialButton
-                android:id="@+id/gyro_hold_button"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:layout_above="@id/mouse_buttons"
-                android:layout_alignWithParentIfMissing="true"
-                android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="4dp"
-                android:text="@string/gyro_mouse_hold_button"
-                android:visibility="gone" />
-
+        <!-- Gyroscope button and mouse buttons: one block, can be dragged up or down by its handle
+             to where the thumb reaches it best (the offset is saved as a bottom margin). -->
         <LinearLayout
-                android:id="@+id/mouse_buttons"
+                android:id="@+id/bottom_controls"
                 android:layout_width="match_parent"
-                android:layout_height="70dp"
-                android:orientation="horizontal"
-                android:layout_alignParentBottom="true">
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:orientation="vertical">
 
+            <FrameLayout
+                    android:id="@+id/controls_drag_handle"
+                    android:layout_width="96dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center_horizontal"
+                    android:contentDescription="@string/mousepad_controls_drag_handle">
+
+                <View
+                        android:layout_width="40dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/controls_drag_handle" />
+            </FrameLayout>
+
+            <!-- Shown only in "hold to use the gyroscope" mode: the gyroscope moves the pointer while it is held. -->
             <com.google.android.material.button.MaterialButton
-                    android:id="@+id/mouse_click_left"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:contentDescription="@string/left_click"
-                    android:layout_weight="3"
-                    app:icon="@drawable/left_click_48dp"
-                    style="@style/KdeConnectButton.IconButton" />
+                    android:id="@+id/gyro_hold_button"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/gyro_mouse_hold_button"
+                    android:visibility="gone" />
 
-            <com.google.android.material.button.MaterialButton
-                    android:id="@+id/mouse_click_middle"
-                    android:layout_width="wrap_content"
-                    android:contentDescription="@string/middle_click"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    style="@style/KdeConnectButton.IconButton.Secondary" />
+            <LinearLayout
+                    android:id="@+id/mouse_buttons"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
-                    android:id="@+id/mouse_click_right"
-                    android:layout_width="wrap_content"
-                    android:contentDescription="@string/right_click"
-                    android:layout_height="match_parent"
-                    android:layout_weight="3"
-                    app:icon="@drawable/right_click_48dp"
-                    style="@style/KdeConnectButton.IconButton" />
+                <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mouse_click_left"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/left_click"
+                        android:layout_weight="3"
+                        app:icon="@drawable/left_click_48dp"
+                        style="@style/KdeConnectButton.IconButton" />
 
+                <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mouse_click_middle"
+                        android:layout_width="wrap_content"
+                        android:contentDescription="@string/middle_click"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        style="@style/KdeConnectButton.IconButton.Secondary" />
+
+                <com.google.android.material.button.MaterialButton
+                        android:id="@+id/mouse_click_right"
+                        android:layout_width="wrap_content"
+                        android:contentDescription="@string/right_click"
+                        android:layout_height="match_parent"
+                        android:layout_weight="3"
+                        app:icon="@drawable/right_click_48dp"
+                        style="@style/KdeConnectButton.IconButton" />
+
+            </LinearLayout>
         </LinearLayout>
     </RelativeLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

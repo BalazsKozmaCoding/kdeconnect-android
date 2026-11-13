@@ -21,6 +21,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewConfiguration
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
@@ -191,13 +192,20 @@ class MousePadActivity :
 
         plugin.preferences.registerOnSharedPreferenceChangeListener(this)
 
+        setupControlsDrag()
+
         dictation = DictationController(
             context = this,
             binding = binding,
             prefs = plugin.preferences,
             hasMicPermission = { plugin.hasMicPermission() },
             requestMicPermission = { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
-            sendText = { plugin.sendText(it) },
+            sendText = { text ->
+                val viaClipboard = plugin.preferences.getBoolean(getString(R.string.mousepad_dictation_via_clipboard), true)
+                if (!viaClipboard || !plugin.sendTextViaClipboard(text)) {
+                    plugin.sendText(text)
+                }
+            },
         )
 
         applyPrefs()
@@ -663,6 +671,9 @@ class MousePadActivity :
         } else {
             binding.mouseButtons.visibility = View.GONE
         }
+        // The drag handle only makes sense when there is something to move.
+        binding.controlsDragHandle.visibility =
+            if (binding.mouseButtons.visibility == View.VISIBLE || binding.gyroHoldButton.visibility == View.VISIBLE) View.VISIBLE else View.GONE
 
         doubleTapDragEnabled = p.getBoolean(getString(R.string.mousepad_doubletap_drag_enabled_pref), true)
         binding.mousepadInfo.setText(
@@ -743,6 +754,44 @@ class MousePadActivity :
         hypot(event.getX(0) - event.getX(1), event.getY(0) - event.getY(1))
 
     /**
+     * The block with the gyroscope button and the mouse buttons can be dragged up or down by its
+     * handle, so it sits where the thumb reaches it. The position is saved as a bottom margin in dp.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupControlsDrag() {
+        val controls = binding.bottomControls
+        val density = resources.displayMetrics.density
+        val savedDp = plugin.preferences.getInt(getString(R.string.mousepad_controls_offset), 0)
+        (controls.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin = (savedDp * density).toInt()
+
+        var startRawY = 0f
+        var startMargin = 0
+        binding.controlsDragHandle.setOnTouchListener { _, event ->
+            val lp = controls.layoutParams as ViewGroup.MarginLayoutParams
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    startRawY = event.rawY
+                    startMargin = lp.bottomMargin
+                    window.decorView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val parent = controls.parent as View
+                    // Keep at least the toolbar-sized area above the block free.
+                    val maxMargin = (parent.height - controls.height - (CONTROLS_MIN_TOP_SPACE_DP * density)).toInt().coerceAtLeast(0)
+                    lp.bottomMargin = (startMargin + (startRawY - event.rawY)).toInt().coerceIn(0, maxMargin)
+                    controls.layoutParams = lp
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    plugin.preferences.edit()
+                        .putInt(getString(R.string.mousepad_controls_offset), (lp.bottomMargin / density).toInt())
+                        .apply()
+                }
+            }
+            true
+        }
+    }
+
+    /**
      * In "hold to use" mode the gyroscope moves the pointer only while this button is held down.
      * The listener returns false, so the button still handles the touch itself (pressed look, ripple)
      * and the touch never reaches the touchpad handling in onTouchEvent.
@@ -778,6 +827,7 @@ class MousePadActivity :
         private const val DIRECTION_LOCK_RATIO = 0.5f
         private const val PINCH_ZOOM_STEP = 1.25f // finger distance ratio for one zoom step
         private const val PINCH_DOMINANCE = 1.5f // span change must beat focus movement by this much
+        private const val CONTROLS_MIN_TOP_SPACE_DP = 96 // free touchpad area kept above the movable buttons
         private const val STANDARD_DPI = 240.0f // = hdpi
         private const val MIN_DRAGGING_DISTANCE_SQUARED = 25.0f // distance squared to move after a double tap to start dragging
     }

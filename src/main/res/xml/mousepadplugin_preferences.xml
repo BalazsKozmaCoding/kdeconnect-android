@@ -123,6 +123,20 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:dialogMessage="@string/mousepad_dictation_languages_summary"
         app:useSimpleSummaryProvider="true" />
 
+    <SwitchPreference
+        android:id="@+id/mousepad_dictation_via_clipboard_pref"
+        android:defaultValue="true"
+        android:key="@string/mousepad_dictation_via_clipboard"
+        android:title="@string/mousepad_dictation_via_clipboard_title"
+        android:summary="@string/mousepad_dictation_via_clipboard_summary" />
+
+    <SwitchPreference
+        android:id="@+id/mousepad_dictation_mute_beep_pref"
+        android:defaultValue="true"
+        android:key="@string/mousepad_dictation_mute_beep"
+        android:title="@string/mousepad_dictation_mute_beep_title"
+        android:summary="@string/mousepad_dictation_mute_beep_summary" />
+
 
     <org.kde.kdeconnect.helpers.LongSummaryPreferenceCategory
         android:key="@string/sendkeystrokes_pref_category"

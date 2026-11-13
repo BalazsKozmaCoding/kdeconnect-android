@@ -14,14 +14,14 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:icon="@drawable/ic_action_keyboard_24dp"
         android:title="@string/show_keyboard"
         kdeconnect:iconTint="?colorOnBackground"
-        kdeconnect:showAsAction="ifRoom" />
+        kdeconnect:showAsAction="always" />
 
     <item
         android:id="@+id/menu_dictation"
         android:icon="@drawable/ic_mic_black"
         android:title="@string/mousepad_dictation"
         kdeconnect:iconTint="?colorOnBackground"
-        kdeconnect:showAsAction="ifRoom" />
+        kdeconnect:showAsAction="always" />
 
     <item
         android:id="@+id/menu_open_compose_send"
@@ -35,7 +35,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:title="@string/device_menu_plugins"
         android:icon="@drawable/ic_settings_24dp"
         kdeconnect:iconTint="?colorOnBackground"
-        kdeconnect:showAsAction="ifRoom"/>
+        kdeconnect:showAsAction="always"/>
 
     <item
         android:id="@+id/menu_right_click"

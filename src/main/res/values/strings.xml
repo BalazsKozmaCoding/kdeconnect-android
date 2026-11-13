@@ -125,6 +125,14 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="mousepad_dictation_languages_title">Dictation languages</string>
     <string name="mousepad_dictation_languages_summary">Languages the language button cycles through, comma separated (for example hu-HU,en-US)</string>
     <string name="mousepad_dictation_language_index" translatable="false">mousepad_dictation_language_index</string>
+    <string name="mousepad_dictation_via_clipboard" translatable="false">mousepad_dictation_via_clipboard</string>
+    <string name="mousepad_dictation_via_clipboard_title">Send dictation through the clipboard</string>
+    <string name="mousepad_dictation_via_clipboard_summary">Puts the text on the computer\'s clipboard and pastes it with Ctrl+V, so every character arrives (also letters missing from the computer\'s keyboard layout). Replaces the clipboard content.</string>
+    <string name="mousepad_dictation_mute_beep" translatable="false">mousepad_dictation_mute_beep</string>
+    <string name="mousepad_dictation_mute_beep_title">Silence the speech recognizer\'s beeps</string>
+    <string name="mousepad_dictation_mute_beep_summary">Mutes the phone\'s media volume while dictation is listening</string>
+    <string name="mousepad_controls_offset" translatable="false">mousepad_controls_offset</string>
+    <string name="mousepad_controls_drag_handle">Drag to move the buttons up or down</string>
     <string name="bigscreen_hide_mouse_input">Hide mouse and keyboard remote input button</string>
     <string name="bigscreen_show_home_title">Show Home button</string>
     <string name="bigscreen_show_back_title">Show Back button</string>
