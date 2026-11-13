@@ -128,6 +128,11 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="mousepad_dictation_via_clipboard" translatable="false">mousepad_dictation_via_clipboard</string>
     <string name="mousepad_dictation_via_clipboard_title">Send dictation through the clipboard</string>
     <string name="mousepad_dictation_via_clipboard_summary">Puts the text on the computer\'s clipboard and pastes it with Ctrl+V, so every character arrives (also letters missing from the computer\'s keyboard layout). Replaces the clipboard content.</string>
+    <string name="mousepad_dictation_punctuation" translatable="false">mousepad_dictation_punctuation</string>
+    <string name="mousepad_dictation_punctuation_default" translatable="false">. , ? ! :</string>
+    <string name="mousepad_dictation_punctuation_title">Quick punctuation buttons</string>
+    <string name="mousepad_dictation_punctuation_summary">Marks shown as buttons in the dictation panel, separated by spaces (for example . , ? ! :)</string>
+    <string name="mousepad_dictation_insert">Insert %s</string>
     <string name="mousepad_controls_offset" translatable="false">mousepad_controls_offset</string>
     <string name="mousepad_controls_drag_handle">Drag to move the buttons up or down</string>
     <string name="bigscreen_hide_mouse_input">Hide mouse and keyboard remote input button</string>

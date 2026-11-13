@@ -24,7 +24,9 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.Log
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.Toast
+import com.google.android.material.button.MaterialButton
 import androidx.core.content.edit
 import com.google.android.material.color.MaterialColors
 import org.kde.kdeconnect_tp.R
@@ -63,6 +65,10 @@ class DictationController(
     /** Start of the partial (not yet final) text in the text box; everything before it is final. */
     private var partialStart = -1
 
+    /** Punctuation tapped while a phrase was still partial: kept after it when it becomes final. */
+    private var pendingPunctuation = ""
+    private var punctuationMarks: List<String> = emptyList()
+
     private val text: Editable get() = binding.dictationText.text
 
     val isPanelVisible: Boolean get() = binding.dictationPanel.visibility == View.VISIBLE
@@ -73,6 +79,7 @@ class DictationController(
         binding.dictationClear.setOnClickListener {
             text.clear()
             partialStart = -1
+            pendingPunctuation = ""
         }
         binding.dictationSend.setOnClickListener { send() }
     }
@@ -87,6 +94,54 @@ class DictationController(
         languageIndex = prefs.getInt(context.getString(R.string.mousepad_dictation_language_index), 0)
             .coerceIn(0, languages.size - 1)
         updateLanguageButton()
+
+        val marks = (prefs.getString(
+            context.getString(R.string.mousepad_dictation_punctuation),
+            context.getString(R.string.mousepad_dictation_punctuation_default),
+        ) ?: "").split(' ').map { it.trim() }.filter { it.isNotEmpty() }
+        if (marks != punctuationMarks) {
+            punctuationMarks = marks
+            buildPunctuationButtons()
+        }
+    }
+
+    private fun buildPunctuationButtons() {
+        val row = binding.dictationPunctuation
+        row.removeAllViews()
+        row.visibility = if (punctuationMarks.isEmpty()) View.GONE else View.VISIBLE
+        val margin = (2 * context.resources.displayMetrics.density).toInt()
+        for (mark in punctuationMarks) {
+            val button = MaterialButton(context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
+            button.text = mark
+            button.minWidth = 0
+            button.minimumWidth = 0
+            button.setPadding(0, button.paddingTop, 0, button.paddingBottom)
+            button.contentDescription = context.getString(R.string.mousepad_dictation_insert, mark)
+            button.setOnClickListener { insertPunctuation(mark) }
+            row.addView(button, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = margin
+                marginEnd = margin
+            })
+        }
+    }
+
+    /**
+     * Insert a punctuation mark right after the previous word (no space before it; the next phrase
+     * gets a space before it). While a phrase is still partial, the mark goes after that phrase.
+     * Otherwise it goes at the cursor when the text box has focus, or at the end.
+     */
+    private fun insertPunctuation(mark: String) {
+        if (listening && partialStart in 0..text.length) {
+            pendingPunctuation += mark
+            text.append(mark)
+            binding.dictationText.setSelection(text.length)
+            return
+        }
+        val pos = if (binding.dictationText.hasFocus()) binding.dictationText.selectionEnd.coerceIn(0, text.length) else text.length
+        var start = pos
+        while (start > 0 && text[start - 1] == ' ') start--
+        text.replace(start, pos, mark)
+        binding.dictationText.setSelection(start + mark.length)
     }
 
     /** The toolbar button: show the panel and start listening, or stop and hide it. */
@@ -207,7 +262,7 @@ class DictationController(
     /** Show [partial] as the not-yet-final tail of the text, in grey italics. */
     private fun showPartial(partial: String) {
         if (partialStart !in 0..text.length) partialStart = startOfNewPhrase()
-        text.replace(partialStart, text.length, partial)
+        text.replace(partialStart, text.length, partial + pendingPunctuation)
         val end = partialStart + partial.length
         val grey = MaterialColors.getColor(binding.dictationText, com.google.android.material.R.attr.colorOutline)
         text.setSpan(ForegroundColorSpan(grey), partialStart, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -219,8 +274,9 @@ class DictationController(
     private fun commitPartial(final: String?) {
         if (final != null) {
             if (partialStart !in 0..text.length) partialStart = startOfNewPhrase()
-            text.replace(partialStart, text.length, final)
+            text.replace(partialStart, text.length, final + pendingPunctuation)
         }
+        pendingPunctuation = ""
         for (span in text.getSpans(0, text.length, ForegroundColorSpan::class.java)) text.removeSpan(span)
         for (span in text.getSpans(0, text.length, StyleSpan::class.java)) text.removeSpan(span)
         partialStart = -1

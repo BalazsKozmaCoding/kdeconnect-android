@@ -114,6 +114,14 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
                             app:icon="@drawable/ic_baseline_send_24" />
                 </LinearLayout>
 
+                <!-- Quick punctuation buttons, filled in from the settings by DictationController -->
+                <LinearLayout
+                        android:id="@+id/dictation_punctuation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal" />
+
                 <EditText
                         android:id="@+id/dictation_text"
                         android:layout_width="match_parent"
