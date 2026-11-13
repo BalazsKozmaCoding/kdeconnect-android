@@ -44,6 +44,19 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
             android:contentDescription="@string/mousepad_info_no_gestures"
             />
 
+        <!-- Shown only in "hold to use the gyroscope" mode: the gyroscope moves the pointer while it is held. -->
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/gyro_hold_button"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_above="@id/mouse_buttons"
+                android:layout_alignWithParentIfMissing="true"
+                android:layout_marginHorizontal="8dp"
+                android:layout_marginBottom="4dp"
+                android:text="@string/gyro_mouse_hold_button"
+                android:visibility="gone" />
+
         <LinearLayout
                 android:id="@+id/mouse_buttons"
                 android:layout_width="match_parent"

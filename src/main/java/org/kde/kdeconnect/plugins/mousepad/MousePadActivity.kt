@@ -6,6 +6,7 @@
 
 package org.kde.kdeconnect.plugins.mousepad
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.SharedPreferences
 import android.hardware.Sensor
@@ -57,6 +58,9 @@ class MousePadActivity :
     private var scrollCoefficient: Double = 1.0
     private var allowGyro: Boolean = false
     private var gyroEnabled: Boolean = false
+    // "Hold to use" mode: gyroscope input only moves the pointer while gyroHoldButton is held down.
+    private var gyroHoldToUse: Boolean = false
+    private var gyroHeld: Boolean = false
     private var doubleTapDragEnabled: Boolean = false
     private var gyroscopeSensitivity: Int = 100
     private var isScrolling: Boolean = false
@@ -105,6 +109,10 @@ class MousePadActivity :
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
     override fun onSensorChanged(event: SensorEvent) {
+        if (gyroHoldToUse && !gyroHeld) {
+            return
+        }
+
         val values = event.values
 
         var x = -values[2] * 70 * (gyroscopeSensitivity / 100.0f)
@@ -134,6 +142,7 @@ class MousePadActivity :
         binding.mouseClickLeft.setOnClickListener { sendLeftClick() }
         binding.mouseClickMiddle.setOnClickListener { sendMiddleClick() }
         binding.mouseClickRight.setOnClickListener { sendRightClick() }
+        setupGyroHoldButton()
 
         deviceId = intent.getStringExtra(EXTRA_DEVICE_ID) ?: ""
         val device = KdeConnect.getInstance().getDevice(deviceId)
@@ -201,6 +210,7 @@ class MousePadActivity :
     }
 
     override fun onPause() {
+        gyroHeld = false
         if (gyroEnabled) {
             mSensorManager?.unregisterListener(this)
             gyroEnabled = false
@@ -531,6 +541,11 @@ class MousePadActivity :
         if (allowGyro) {
             gyroscopeSensitivity = p.getInt(getString(R.string.gyro_mouse_sensitivity), 100)
         }
+        gyroHoldToUse = allowGyro && p.getBoolean(getString(R.string.gyro_mouse_hold_to_use), false)
+        if (!gyroHoldToUse) {
+            gyroHeld = false
+        }
+        binding.gyroHoldButton.visibility = if (gyroHoldToUse) View.VISIBLE else View.GONE
 
         val singleTapSetting = p.getString(
             getString(R.string.mousepad_single_tap_key),
@@ -595,6 +610,25 @@ class MousePadActivity :
         )
 
         prefsApplied = true
+    }
+
+    /**
+     * In "hold to use" mode the gyroscope moves the pointer only while this button is held down.
+     * The listener returns false, so the button still handles the touch itself (pressed look, ripple)
+     * and the touch never reaches the touchpad handling in onTouchEvent.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupGyroHoldButton() {
+        binding.gyroHoldButton.setOnTouchListener { view, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    gyroHeld = true
+                    view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> gyroHeld = false
+            }
+            false
+        }
     }
 
     private fun isGyroSensorAvailable(): Boolean {
