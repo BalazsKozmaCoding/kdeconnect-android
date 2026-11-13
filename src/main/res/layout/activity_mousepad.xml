@@ -44,6 +44,90 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
             android:contentDescription="@string/mousepad_info_no_gestures"
             />
 
+        <!-- Dictation: speech is shown here word by word, can be edited, and is sent with the send button. -->
+        <com.google.android.material.card.MaterialCardView
+                android:id="@+id/dictation_panel"
+                style="@style/Widget.Material3.CardView.Filled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_above="@id/gyro_hold_button"
+                android:layout_alignWithParentIfMissing="true"
+                android:layout_marginHorizontal="8dp"
+                android:layout_marginBottom="4dp"
+                android:clickable="true"
+                android:focusable="false"
+                android:visibility="gone">
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                            android:id="@+id/dictation_language"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="56dp"
+                            android:contentDescription="@string/mousepad_dictation_language"
+                            android:text="HU"
+                            tools:ignore="HardcodedText" />
+
+                    <com.google.android.material.button.MaterialButton
+                            android:id="@+id/dictation_mic"
+                            style="@style/Widget.Material3.Button.IconButton.Filled"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="@string/mousepad_dictation_listen"
+                            app:icon="@drawable/ic_mic_black" />
+
+                    <TextView
+                            android:id="@+id/dictation_status"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:textAppearance="?attr/textAppearanceBodySmall" />
+
+                    <com.google.android.material.button.MaterialButton
+                            android:id="@+id/dictation_clear"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/mousepad_dictation_clear"
+                            app:icon="@drawable/ic_close" />
+
+                    <com.google.android.material.button.MaterialButton
+                            android:id="@+id/dictation_send"
+                            style="@style/Widget.Material3.Button.IconButton.Filled"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/mousepad_dictation_send"
+                            app:icon="@drawable/ic_baseline_send_24" />
+                </LinearLayout>
+
+                <EditText
+                        android:id="@+id/dictation_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="top|start"
+                        android:hint="@string/mousepad_dictation_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:maxLines="5"
+                        android:minLines="2" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Shown only in "hold to use the gyroscope" mode: the gyroscope moves the pointer while it is held. -->
         <com.google.android.material.button.MaterialButton
                 android:id="@+id/gyro_hold_button"

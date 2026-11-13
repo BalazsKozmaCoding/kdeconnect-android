@@ -6,6 +6,7 @@
 
 package org.kde.kdeconnect.plugins.mousepad
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.SharedPreferences
@@ -23,6 +24,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.getSystemService
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
@@ -90,6 +92,15 @@ class MousePadActivity :
     private val mouseDelta = PointerAccelerationProfile.MouseDelta() // to be reused on every touch move event
 
     private lateinit var keyListenerView: KeyListenerView
+
+    private lateinit var dictation: DictationController
+    private val micPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            dictation.startListening()
+        } else {
+            Toast.makeText(this, R.string.mousepad_dictation_no_permission, Toast.LENGTH_LONG).show()
+        }
+    }
 
     private var prefsApplied: Boolean = false
 
@@ -180,6 +191,15 @@ class MousePadActivity :
 
         plugin.preferences.registerOnSharedPreferenceChangeListener(this)
 
+        dictation = DictationController(
+            context = this,
+            binding = binding,
+            prefs = plugin.preferences,
+            hasMicPermission = { plugin.hasMicPermission() },
+            requestMicPermission = { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+            sendText = { plugin.sendText(it) },
+        )
+
         applyPrefs()
 
         // Technically xdpi and ydpi should be handled separately,
@@ -225,6 +245,9 @@ class MousePadActivity :
 
     override fun onPause() {
         gyroHeld = false
+        if (::dictation.isInitialized) {
+            dictation.onPause()
+        }
         if (gyroEnabled) {
             mSensorManager?.unregisterListener(this)
             gyroEnabled = false
@@ -243,6 +266,9 @@ class MousePadActivity :
     override fun onDestroy() {
         if (::plugin.isInitialized) {
             plugin.preferences.unregisterOnSharedPreferenceChangeListener(this)
+        }
+        if (::dictation.isInitialized) {
+            dictation.onDestroy()
         }
         super.onDestroy()
     }
@@ -282,6 +308,10 @@ class MousePadActivity :
                 } else {
                     Toast.makeText(this, R.string.mousepad_keyboard_input_not_supported, Toast.LENGTH_SHORT).show()
                 }
+                true
+            }
+            R.id.menu_dictation -> {
+                dictation.togglePanel()
                 true
             }
             R.id.menu_open_compose_send -> {
@@ -561,6 +591,10 @@ class MousePadActivity :
         var scrollSensitivity = p.getInt(getString(R.string.mousepad_scroll_sensitivity), 100)
         if (scrollSensitivity == 0) scrollSensitivity = 1
         scrollCoefficient = (scrollSensitivity / 100f).toDouble().pow(1.5)
+
+        if (::dictation.isInitialized) {
+            dictation.applyPrefs()
+        }
 
         allowGyro = isGyroSensorAvailable() && p.getBoolean(getString(R.string.gyro_mouse_enabled), false)
         if (allowGyro) {
