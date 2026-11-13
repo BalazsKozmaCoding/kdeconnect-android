@@ -7,6 +7,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 -->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -114,6 +115,28 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:summaryOff="@string/hold_to_drag"
         />
 
+    <EditTextPreference
+        android:id="@+id/mousepad_dictation_languages_pref"
+        android:defaultValue="@string/mousepad_dictation_languages_default"
+        android:key="@string/mousepad_dictation_languages"
+        android:title="@string/mousepad_dictation_languages_title"
+        android:dialogMessage="@string/mousepad_dictation_languages_summary"
+        android:summary="@string/mousepad_dictation_languages_summary" />
+
+    <EditTextPreference
+        android:id="@+id/mousepad_dictation_punctuation_pref"
+        android:defaultValue="@string/mousepad_dictation_punctuation_default"
+        android:key="@string/mousepad_dictation_punctuation"
+        android:title="@string/mousepad_dictation_punctuation_title"
+        android:dialogMessage="@string/mousepad_dictation_punctuation_summary"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreference
+        android:id="@+id/mousepad_dictation_via_clipboard_pref"
+        android:defaultValue="true"
+        android:key="@string/mousepad_dictation_via_clipboard"
+        android:title="@string/mousepad_dictation_via_clipboard_title"
+        android:summary="@string/mousepad_dictation_via_clipboard_summary" />
 
     <org.kde.kdeconnect.helpers.LongSummaryPreferenceCategory
         android:key="@string/sendkeystrokes_pref_category"

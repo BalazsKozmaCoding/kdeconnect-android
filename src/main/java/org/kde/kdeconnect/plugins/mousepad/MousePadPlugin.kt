@@ -8,10 +8,13 @@ package org.kde.kdeconnect.plugins.mousepad
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.view.KeyEvent
 import org.kde.kdeconnect.DeviceType
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
@@ -193,6 +196,24 @@ class MousePadPlugin : Plugin() {
         sendPacket(np)
     }
 
+    /**
+     * Put [content] on the desktop's clipboard (Clipboard plugin) and paste it with Ctrl+V.
+     * Unlike [sendText], this delivers every character, also those missing from the desktop's
+     * keyboard layout (e.g. Hungarian ő/ű on an English layout). Returns false when the
+     * Clipboard plugin is not available for this device.
+     */
+    fun sendTextViaClipboard(content: String): Boolean {
+        val clipboard = device.getPlugin<ClipboardPlugin>() ?: return false
+        clipboard.propagateClipboard(content)
+        Handler(Looper.getMainLooper()).postDelayed({
+            val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
+            np["ctrl"] = true
+            np["key"] = "v"
+            sendPacket(np)
+        }, CLIPBOARD_PASTE_DELAY_MS)
+        return true
+    }
+
     fun sendText(content: String) {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["key"] = content
@@ -209,5 +230,6 @@ class MousePadPlugin : Plugin() {
     companion object {
         const val PACKET_TYPE_MOUSEPAD_REQUEST: String = "kdeconnect.mousepad.request"
         private const val PACKET_TYPE_MOUSEPAD_KEYBOARDSTATE = "kdeconnect.mousepad.keyboardstate"
+        private const val CLIPBOARD_PASTE_DELAY_MS = 200L // let the desktop set its clipboard first
     }
 }
