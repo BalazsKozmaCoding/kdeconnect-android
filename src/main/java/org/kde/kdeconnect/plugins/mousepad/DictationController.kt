@@ -12,6 +12,9 @@ import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -49,6 +52,13 @@ class DictationController(
     private var languages: List<String> = emptyList()
     private var languageIndex = 0
     private var retries = 0
+    private var sessionStartedAt = 0L
+    private var sessionSegmented = false
+    private var quickFailures = 0
+    /** Languages whose recognizer does not keep a segmented session alive (e.g. Pixel's on-device English). */
+    private val classicModeLanguages = mutableSetOf<String>()
+    private val handler = Handler(Looper.getMainLooper())
+    private val restartRunnable = Runnable { if (listening) listenOnce() }
 
     /** Start of the partial (not yet final) text in the text box; everything before it is final. */
     private var partialStart = -1
@@ -95,6 +105,7 @@ class DictationController(
 
     fun onDestroy() {
         listening = false
+        handler.removeCallbacks(restartRunnable)
         recognizer?.destroy()
         recognizer = null
     }
@@ -116,6 +127,7 @@ class DictationController(
     fun stopListening() {
         if (!listening) return
         listening = false
+        handler.removeCallbacks(restartRunnable)
         recognizer?.cancel()
         commitPartial(null) // keep what was shown, as final text
         updateListeningState()
@@ -126,13 +138,16 @@ class DictationController(
             it.setRecognitionListener(listener)
             recognizer = it
         }
+        val language = languages[languageIndex]
+        sessionSegmented = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && language !in classicModeLanguages
+        sessionStartedAt = SystemClock.elapsedRealtime()
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languages[languageIndex])
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (sessionSegmented && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 // One long session that reports each phrase as a segment, instead of stopping after
                 // every pause: the recognizer beeps at every start, so restarting would beep a lot.
                 putExtra(
@@ -147,16 +162,25 @@ class DictationController(
         r.startListening(intent)
     }
 
+    private fun restartAfter(delayMs: Long) {
+        handler.removeCallbacks(restartRunnable)
+        if (listening) handler.postDelayed(restartRunnable, delayMs)
+    }
+
     private fun nextLanguage() {
         if (languages.size < 2) return
         languageIndex = (languageIndex + 1) % languages.size
         prefs.edit { putInt(context.getString(R.string.mousepad_dictation_language_index), languageIndex) }
         updateLanguageButton()
         if (listening) {
-            // Restart with the new language; text recognized so far stays.
-            recognizer?.cancel()
+            // Restart with the new language; text recognized so far stays. A fresh recognizer, a bit
+            // later: right after cancel() the microphone is still busy (ERROR_AUDIO otherwise).
+            handler.removeCallbacks(restartRunnable)
+            recognizer?.destroy()
+            recognizer = null
             commitPartial(null)
-            listenOnce()
+            quickFailures = 0
+            restartAfter(SWITCH_DELAY_MS)
         }
     }
 
@@ -233,13 +257,14 @@ class DictationController(
 
         override fun onEndOfSegmentedSession() {
             commitPartial(null)
-            if (listening) listenOnce() // only after a long silence
+            restartAfter(0) // only after a long silence
         }
 
         override fun onResults(results: Bundle?) {
             val final = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
             if (!final.isNullOrEmpty()) commitPartial(final) else commitPartial(null)
-            if (listening) listenOnce() // keep listening after a pause
+            quickFailures = 0
+            restartAfter(0) // keep listening after a pause
         }
 
         override fun onError(error: Int) {
@@ -247,13 +272,32 @@ class DictationController(
                 // Nothing heard, or the recognizer timed out on silence: just listen again.
                 SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
                     commitPartial(null)
-                    if (listening) listenOnce()
+                    val quick = SystemClock.elapsedRealtime() - sessionStartedAt < QUICK_FAILURE_MS
+                    if (quick) {
+                        // A session that ends at once would restart (and beep) in a loop. If a segmented
+                        // session keeps doing that, use the classic mode for this language instead.
+                        quickFailures++
+                        if (sessionSegmented && quickFailures >= QUICK_FAILURES_BEFORE_FALLBACK) {
+                            Log.i("DictationController", "Segmented session not kept alive for ${languages[languageIndex]}, using classic mode")
+                            classicModeLanguages += languages[languageIndex]
+                            quickFailures = 0
+                        }
+                        restartAfter(QUICK_FAILURE_BACKOFF_MS)
+                    } else {
+                        quickFailures = 0
+                        restartAfter(0)
+                    }
                 }
-                SpeechRecognizer.ERROR_RECOGNIZER_BUSY, SpeechRecognizer.ERROR_CLIENT -> {
-                    // Usually a side effect of cancel(); retry a few times if still listening.
+                SpeechRecognizer.ERROR_RECOGNIZER_BUSY, SpeechRecognizer.ERROR_CLIENT, SpeechRecognizer.ERROR_AUDIO -> {
+                    // Usually a side effect of cancel() or of a language switch (microphone still
+                    // busy); retry a few times if still listening.
                     if (listening && retries < MAX_RETRIES) {
                         retries++
-                        binding.dictationMic.postDelayed({ if (listening) listenOnce() }, 300)
+                        restartAfter(SWITCH_DELAY_MS)
+                    } else if (listening) {
+                        listening = false
+                        updateListeningState()
+                        Toast.makeText(context, context.getString(R.string.mousepad_dictation_error, error), Toast.LENGTH_LONG).show()
                     }
                 }
                 else -> {
@@ -274,7 +318,11 @@ class DictationController(
 
     companion object {
         private const val MAX_RETRIES = 3
-        private const val SEGMENTED_SESSION_SILENCE_MS = 120_000 // must be an Int extra, a Long is ignored
+        private const val SEGMENTED_SESSION_SILENCE_MS = 10_000 // must be an Int extra; Google caps it at 10 s
+        private const val SWITCH_DELAY_MS = 400L
+        private const val QUICK_FAILURE_MS = 1_500L
+        private const val QUICK_FAILURES_BEFORE_FALLBACK = 3
+        private const val QUICK_FAILURE_BACKOFF_MS = 600L
         private const val PHRASE_PAUSE_MS = 6_000
     }
 }

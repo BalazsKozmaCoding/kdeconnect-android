@@ -792,7 +792,8 @@ class MousePadActivity :
     }
 
     /**
-     * In "hold to use" mode the gyroscope moves the pointer only while this button is held down.
+     * In "hold to use" mode the gyroscope moves the pointer only while this button is held down;
+     * a quick tap on it is a left click.
      * The listener returns false, so the button still handles the touch itself (pressed look, ripple)
      * and the touch never reaches the touchpad handling in onTouchEvent.
      */
@@ -804,7 +805,14 @@ class MousePadActivity :
                     gyroHeld = true
                     view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> gyroHeld = false
+                MotionEvent.ACTION_UP -> {
+                    gyroHeld = false
+                    // A quick tap (not a hold) is a left click.
+                    if (event.eventTime - event.downTime < GYRO_BUTTON_TAP_MS) {
+                        sendLeftClick()
+                    }
+                }
+                MotionEvent.ACTION_CANCEL -> gyroHeld = false
             }
             false
         }
@@ -827,6 +835,7 @@ class MousePadActivity :
         private const val DIRECTION_LOCK_RATIO = 0.5f
         private const val PINCH_ZOOM_STEP = 1.25f // finger distance ratio for one zoom step
         private const val PINCH_DOMINANCE = 1.5f // span change must beat focus movement by this much
+        private const val GYRO_BUTTON_TAP_MS = 200L // shorter press on the gyroscope button = left click
         private const val CONTROLS_MIN_TOP_SPACE_DP = 96 // free touchpad area kept above the movable buttons
         private const val STANDARD_DPI = 240.0f // = hdpi
         private const val MIN_DRAGGING_DISTANCE_SQUARED = 25.0f // distance squared to move after a double tap to start dragging
