@@ -121,7 +121,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:key="@string/mousepad_dictation_languages"
         android:title="@string/mousepad_dictation_languages_title"
         android:dialogMessage="@string/mousepad_dictation_languages_summary"
-        app:useSimpleSummaryProvider="true" />
+        android:summary="@string/mousepad_dictation_languages_summary" />
 
     <EditTextPreference
         android:id="@+id/mousepad_dictation_punctuation_pref"

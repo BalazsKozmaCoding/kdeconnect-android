@@ -121,9 +121,10 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="mousepad_dictation_no_permission">Dictation needs the microphone permission</string>
     <string name="mousepad_dictation_error">Speech recognition stopped (error %d)</string>
     <string name="mousepad_dictation_languages" translatable="false">mousepad_dictation_languages</string>
-    <string name="mousepad_dictation_languages_default" translatable="false">hu-HU,en-US</string>
+    <string name="mousepad_dictation_languages_default" translatable="false"></string>
+    <string name="mousepad_dictation_languages_migrated" translatable="false">mousepad_dictation_languages_migrated</string>
     <string name="mousepad_dictation_languages_title">Dictation languages</string>
-    <string name="mousepad_dictation_languages_summary">Languages the language button cycles through, comma separated (for example hu-HU,en-US)</string>
+    <string name="mousepad_dictation_languages_summary">Leave empty to use the languages of your keyboards (for example Gboard). Or list the languages the language button cycles through, comma separated (for example hu-HU,en-US).</string>
     <string name="mousepad_dictation_language_index" translatable="false">mousepad_dictation_language_index</string>
     <string name="mousepad_dictation_via_clipboard" translatable="false">mousepad_dictation_via_clipboard</string>
     <string name="mousepad_dictation_via_clipboard_title">Send dictation through the clipboard</string>

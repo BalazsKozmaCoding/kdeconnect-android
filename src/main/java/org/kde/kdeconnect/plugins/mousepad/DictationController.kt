@@ -24,12 +24,14 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.Log
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.LinearLayout
 import android.widget.Toast
 import com.google.android.material.button.MaterialButton
 import androidx.core.content.edit
 import com.google.android.material.color.MaterialColors
 import org.kde.kdeconnect_tp.R
+import java.util.Locale
 import org.kde.kdeconnect_tp.databinding.ActivityMousepadBinding
 
 /**
@@ -85,12 +87,19 @@ class DictationController(
     }
 
     fun applyPrefs() {
-        val raw = prefs.getString(
-            context.getString(R.string.mousepad_dictation_languages),
-            context.getString(R.string.mousepad_dictation_languages_default),
-        ) ?: ""
+        val key = context.getString(R.string.mousepad_dictation_languages)
+        // Early test builds stored "hu-HU,en-US" as the default; that now means "use the keyboard languages".
+        val migratedKey = context.getString(R.string.mousepad_dictation_languages_migrated)
+        if (!prefs.getBoolean(migratedKey, false)) {
+            prefs.edit {
+                if (prefs.getString(key, null) == "hu-HU,en-US") remove(key)
+                putBoolean(migratedKey, true)
+            }
+        }
+        val raw = prefs.getString(key, context.getString(R.string.mousepad_dictation_languages_default)) ?: ""
         languages = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }
-            .ifEmpty { listOf(context.getString(R.string.mousepad_dictation_languages_default).substringBefore(',')) }
+            .ifEmpty { keyboardLanguages() }
+            .ifEmpty { listOf(Locale.getDefault().toLanguageTag()) }
         languageIndex = prefs.getInt(context.getString(R.string.mousepad_dictation_language_index), 0)
             .coerceIn(0, languages.size - 1)
         updateLanguageButton()
@@ -103,6 +112,23 @@ class DictationController(
             punctuationMarks = marks
             buildPunctuationButtons()
         }
+    }
+
+    /**
+     * The languages of the enabled keyboards (e.g. Gboard's languages), as BCP 47 tags, in order.
+     * Used when no dictation languages are set, so the language button follows the keyboard setup.
+     */
+    private fun keyboardLanguages(): List<String> {
+        val imm = context.getSystemService(InputMethodManager::class.java) ?: return emptyList()
+        return imm.enabledInputMethodList.flatMap { ime ->
+            imm.getEnabledInputMethodSubtypeList(ime, true)
+                .filter { it.mode == "keyboard" }
+                .mapNotNull { subtype ->
+                    val tag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) subtype.languageTag else ""
+                    @Suppress("DEPRECATION")
+                    tag.ifEmpty { subtype.locale.replace('_', '-') }.ifEmpty { null }
+                }
+        }.distinct()
     }
 
     private fun buildPunctuationButtons() {
