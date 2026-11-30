@@ -2,10 +2,9 @@
 
 <sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by —)</sub>
 
-This is a personal fork of KDE Connect's Android app. It adds three things to using the phone as a
-touchpad for the computer: move the pointer by turning the phone while you hold a button, zoom the
-desktop with two fingers, and dictate text. In the app they are in **Remote input**, which you open
-from the computer's page.
+This is a personal fork of KDE Connect's Android app. On the **Remote input** screen, which turns
+the phone into a touchpad for the computer, it lets you move the pointer by turning the phone while
+you hold a button, zoom the desktop with two fingers, and dictate text to the computer.
 
 Branches: `personal` (this one) is the app with the additions and this README.
 [`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
