@@ -1,6 +1,6 @@
 # KDE Connect - Android app (personal fork)
 
-<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> in marked sections)</sub>
+<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> at [`badb47c`](https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/badb47c...personal))</sub>
 
 This is a personal fork of KDE Connect's Android app. On the **Remote input** screen, which turns
 the phone into a touchpad for the computer, it lets you move the pointer by turning the phone while
@@ -9,8 +9,6 @@ you hold a button, zoom the desktop with two fingers, and dictate text to the co
 Branches: `personal` (this one) is the app with the additions and this README.
 [`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
 be offered to KDE. `master` is KDE's code, unchanged.
-
-<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/915bbd2...personal"><code>915bbd2</code></a>)</sub></p>
 
 ## Added in this fork
 
@@ -84,8 +82,6 @@ voice typing; online or on-device depending on the language). Needs the micropho
 
 Code: `DictationController.kt`, `MousePadPlugin.kt` (`sendTextViaClipboard()`), `menu_mousepad.xml`,
 `activity_mousepad.xml`.
-
-<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a>)</sub></p>
 
 ### Screenshots and settings
 
