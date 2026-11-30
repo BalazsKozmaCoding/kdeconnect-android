@@ -6,8 +6,8 @@ This is a personal fork of KDE Connect's Android app. On the **Remote input** sc
 the phone into a touchpad for the computer, it lets you move the pointer by turning the phone while
 you hold a button, zoom the desktop with two fingers, and dictate text to the computer.
 
-As of fall 2026, we can easily modify open-source system components and tools to our own taste
-with AI agents. This fork is one such change, made for my own daily use.
+As of fall 2026, we can easily modify open-source operating system components and tools to our
+own taste with AI agents. This fork is one such change, made for my own daily use.
 
 Branches: `personal` (this one) is the app with the additions and this README.
 [`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
