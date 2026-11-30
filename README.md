@@ -10,7 +10,7 @@ Branches: `personal` (this one) is the app with the additions and this README.
 [`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
 be offered to KDE. `master` is KDE's code, unchanged.
 
-<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency/tree/section-approval#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/915bbd2...personal"><code>915bbd2</code></a>)</sub></p>
+<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/915bbd2...personal"><code>915bbd2</code></a>)</sub></p>
 
 ## Added in this fork
 
@@ -85,7 +85,7 @@ voice typing; online or on-device depending on the language). Needs the micropho
 Code: `DictationController.kt`, `MousePadPlugin.kt` (`sendTextViaClipboard()`), `menu_mousepad.xml`,
 `activity_mousepad.xml`.
 
-<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency/tree/section-approval#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a>)</sub></p>
+<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a>)</sub></p>
 
 ### Screenshots and settings
 
