@@ -1,10 +1,11 @@
 # KDE Connect - Android app (personal fork)
 
+<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by —)</sub>
+
 > **Personal fork.** This `personal` branch is upstream KDE Connect plus the Remote input
 > features below, and this note. The features themselves live on the clean
 > [`gyro-hold`](../../tree/gyro-hold) branch (no README changes), ready for a possible upstream
 > merge request. `master` is the untouched upstream state the work is based on.
-> The fork's changes were made with an AI coding assistant: see [AI transparency](#ai-transparency).
 
 ## Added in this fork
 
@@ -109,25 +110,6 @@ adb install -r build/outputs/apk/debug/kdeconnect-android-debug.apk
 ```
 
 Needs JDK 17+ (tested with 21), Android SDK platform `android-37.0` and build-tools `36.0.0`.
-
-### AI transparency
-
-The changes in this fork were made with [Claude Code](https://claude.com/claude-code), an AI
-coding assistant, working under my direction: I chose the features and tried them on my phone.
-
-- **What it covers:** all code changes (the features on `gyro-hold`, the personal build type on
-  `personal`), the README text and the SVG figures in
-  `docs/personal/`. The PNG screenshots are real captures from the phone.
-- **Where it is recorded:** every commit from this work carries a `Co-Authored-By` trailer that
-  names the model. The only commit without one is the merge of `gyro-hold` into `personal`. To list
-  them:
-
-  ```bash
-  git log --format='%h %s%n  %(trailers:key=Co-Authored-By)' master..personal
-  ```
-
-- **What it does not cover:** `master` and everything that came from upstream is KDE's code,
-  unchanged.
 
 ---
 
