@@ -1,6 +1,6 @@
 # KDE Connect - Android app (personal fork)
 
-<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by —)</sub>
+<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> partly (by section))</sub>
 
 This is a personal fork of KDE Connect's Android app. On the **Remote input** screen, which turns
 the phone into a touchpad for the computer, it lets you move the pointer by turning the phone while
@@ -23,6 +23,8 @@ The gyroscope and pinch features are switched on in **⚙ Remote input settings*
 
 ### Hold a button to use the gyroscope
 
+<sub>(approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> at `1969518`)</sub>
+
 <img src="docs/personal/gyro-hold.svg" alt="Holding the button and turning the phone moves the pointer; with the button released only touch moves it" width="480">
 
 The stock gyroscope mouse is either always on or off, so the pointer drifts whenever the phone
@@ -43,6 +45,8 @@ Code: `MousePadActivity.kt` (`onSensorChanged` returns early unless the button i
 `activity_mousepad.xml`, `mousepadplugin_preferences.xml`.
 
 ### Pinch to zoom
+
+<sub>(approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> at `1969518`)</sub>
 
 <img src="docs/personal/pinch-to-zoom.svg" alt="Spreading two fingers sends Meta+= and the desktop zooms in; pinching sends Meta+- and it zooms out" width="480">
 
