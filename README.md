@@ -1,6 +1,6 @@
 # KDE Connect - Android app (personal fork)
 
-<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by —)</sub>
+<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> partly (by section))</sub>
 
 This is a personal fork of KDE Connect's Android app. On the **Remote input** screen, which turns
 the phone into a touchpad for the computer, it lets you move the pointer by turning the phone while
@@ -82,6 +82,8 @@ voice typing; online or on-device depending on the language). Needs the micropho
 
 Code: `DictationController.kt`, `MousePadPlugin.kt` (`sendTextViaClipboard()`), `menu_mousepad.xml`,
 `activity_mousepad.xml`.
+
+<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency/tree/section-approval#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a>)</sub></p>
 
 ### Screenshots and settings
 
