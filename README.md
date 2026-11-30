@@ -1,6 +1,6 @@
 # KDE Connect - Android app (personal fork)
 
-<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> partly (by section))</sub>
+<sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> in marked sections)</sub>
 
 This is a personal fork of KDE Connect's Android app. On the **Remote input** screen, which turns
 the phone into a touchpad for the computer, it lets you move the pointer by turning the phone while
