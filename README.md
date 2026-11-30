@@ -42,7 +42,7 @@ Code: `MousePadActivity.kt` (`onSensorChanged` returns early unless the button i
 `setupGyroHoldButton()` tracks the press and the quick tap; `setupControlsDrag()` moves the block),
 `activity_mousepad.xml`, `mousepadplugin_preferences.xml`.
 
-<p align="right"><sub><img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> approved at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a></sub></p>
+<p align="right"><sub><a href="https://github.com/BalazsKozmaCoding/ai-transparency/tree/section-approval#approving-section-by-section">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a></sub></p>
 
 ### Pinch to zoom
 
@@ -61,7 +61,7 @@ same shortcuts bound to their zoom.
 Code: `MousePadActivity.kt` (`trackPinch()`, scroll gated in `onScroll`), `MousePadPlugin.kt`
 (`sendZoom()`).
 
-<p align="right"><sub><img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> approved at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a></sub></p>
+<p align="right"><sub><a href="https://github.com/BalazsKozmaCoding/ai-transparency/tree/section-approval#approving-section-by-section">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a></sub></p>
 
 ### Dictation
 
