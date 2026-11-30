@@ -23,8 +23,6 @@ The gyroscope and pinch features are switched on in **⚙ Remote input settings*
 
 ### Hold a button to use the gyroscope
 
-<sub>(approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> at `1969518`)</sub>
-
 <img src="docs/personal/gyro-hold.svg" alt="Holding the button and turning the phone moves the pointer; with the button released only touch moves it" width="480">
 
 The stock gyroscope mouse is either always on or off, so the pointer drifts whenever the phone
@@ -44,9 +42,9 @@ Code: `MousePadActivity.kt` (`onSensorChanged` returns early unless the button i
 `setupGyroHoldButton()` tracks the press and the quick tap; `setupControlsDrag()` moves the block),
 `activity_mousepad.xml`, `mousepadplugin_preferences.xml`.
 
-### Pinch to zoom
+<p align="right"><sub><img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> approved at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a></sub></p>
 
-<sub>(approved by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> at `1969518`)</sub>
+### Pinch to zoom
 
 <img src="docs/personal/pinch-to-zoom.svg" alt="Spreading two fingers sends Meta+= and the desktop zooms in; pinching sends Meta+- and it zooms out" width="480">
 
@@ -62,6 +60,8 @@ same shortcuts bound to their zoom.
 
 Code: `MousePadActivity.kt` (`trackPinch()`, scroll gated in `onScroll`), `MousePadPlugin.kt`
 (`sendZoom()`).
+
+<p align="right"><sub><img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> approved at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/1969518...personal"><code>1969518</code></a></sub></p>
 
 ### Dictation
 
