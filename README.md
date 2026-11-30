@@ -2,12 +2,12 @@
 
 <sub>(**[AI transparency](https://github.com/BalazsKozmaCoding/ai-transparency):** proposed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · drafted by <img src="docs/personal/transparency/ai.svg" alt="AI" align="absmiddle"> · reviewed by <img src="docs/personal/transparency/human.svg" alt="human" align="absmiddle"> · approved by —)</sub>
 
-> **Personal fork.** KDE Connect's Android app with a few additions to its **Remote input**
-> screen, the one that turns the phone into a touchpad for the computer. They are listed below.
->
-> Branches: `personal` (this one) is the app with the additions and this README.
-> [`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
-> be offered to KDE. `master` is KDE's code, unchanged.
+This is a personal fork of KDE Connect's Android app. It adds a few things to the app's
+**Remote input** screen, the one that turns the phone into a touchpad for the computer.
+
+Branches: `personal` (this one) is the app with the additions and this README.
+[`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
+be offered to KDE. `master` is KDE's code, unchanged.
 
 ## Added in this fork
 
