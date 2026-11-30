@@ -10,6 +10,8 @@ Branches: `personal` (this one) is the app with the additions and this README.
 [`gyro-hold`](../../tree/gyro-hold) has only the additions, without README changes, so they can
 be offered to KDE. `master` is KDE's code, unchanged.
 
+<p align="right"><sub>(<a href="https://github.com/BalazsKozmaCoding/ai-transparency/tree/section-approval#approved-sections">approved</a> at <a href="https://github.com/BalazsKozmaCoding/kdeconnect-android/compare/915bbd2...personal"><code>915bbd2</code></a>)</sub></p>
+
 ## Added in this fork
 
 All in **Remote input**:
